@@ -72,7 +72,7 @@ h3{color:var(--navy);font-size:17px;margin:4px 0 7px}
 <section id="test" class="hidden"><div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:8px"><span class="pill" id="domain"></span><span class="muted small" id="counter"></span></div><div class="remaining-banner"><span>全体の未回答数（12領域＋仕事場面）</span><strong id="totalRemaining">残り92問</strong></div><div class="progress"><i id="progress"></i></div><div class="eyebrow">このページの10問にまとめて回答してください</div><p class="muted small">直近3〜6か月の普段の自分を思い浮かべて回答してください。一時的な繁忙や体調不良の日だけで判断せず、複数の場面を振り返ってください。未回答の質問がある状態で次へ進むと、その質問があるページに戻ります。</p><p class="muted small">回答は5段階です。自分に最も近いものを選んでください。</p><div id="batchQuestions"></div><div class="nav no-print"><button class="secondary" onclick="previous()">戻る</button><button id="next" onclick="advance()" disabled>次へ</button></div></div></section>
 <section id="scenarios" class="hidden"><div class="panel"><span class="pill">職場場面の振り返り</span><h2>あなたにとって助けになる対応は？</h2><p class="muted">正解を選ぶ問題ではありません。複数の選択肢が役立つ場合もあります。最も自分に合うものを選んでください。</p><div class="remaining-banner"><span>全体の未回答数（12領域＋仕事場面）</span><strong id="totalRemainingScenario">残り92問</strong></div><div class="progress"><i id="sprogress"></i></div><div class="muted small" id="scount"></div><div class="question" id="stext"></div><div class="choices" id="sopts"></div><div class="nav no-print"><button class="secondary" onclick="sprevious()">戻る</button><button id="snext" onclick="sadvance()" disabled>次へ</button></div></div></section>
 <section id="report" class="hidden"><div class="panel"><div class="eyebrow">PERSONAL WORKSTYLE REPORT</div><div class="resulthead"><span class="pill">WORKSTYLE ATLAS PRO</span><h2 id="rtitle"></h2><p class="muted" id="rmeta"></p><p id="intro"></p></div><div class="metricgrid" id="metrics" style="margin-top:14px"></div>
-<div class="section" id="executiveSummary"><div class="eyebrow">00 · EXECUTIVE SUMMARY</div><h2>総合サマリー</h2><p class="muted small">レポート全体の要点を最初に確認できる、本人・職場向けの概要です。</p><div id="executiveSummaryContent"></div></div>
+<div class="section" id="executiveSummary"><div class="eyebrow">00 · EXECUTIVE SUMMARY</div><h2>総合サマリー</h2><p class="muted small">回答から見える強み・負担・支援の方向性をまとめた概要です。</p><div id="executiveSummaryContent"></div></div>
 <div class="section" id="meetingSheet"><div class="eyebrow">00-B · DISCUSSION SHEET</div><h2>面談・共有用サマリー</h2><p class="muted small">本人が内容を確認し、共有に同意した範囲で面談に使用してください。</p><div id="meetingSheetContent"></div></div>
 <div class="section"><div class="eyebrow">01 · PROFILE MAP</div><h2>12領域の傾向</h2><p class="muted small">各領域をそれぞれ100点満点で表示します。「強み傾向」と「負担傾向」は別々の点数です。点数の意味・計算方法・詳しい読み取りも領域ごとに表示します。能力の高さや診断結果を示す点数ではありません。</p><div id="bars"></div><div class="notice"><b>点数の見方・計算方法</b><p>各領域は「強み傾向」と「負担傾向」をそれぞれ独立した100点満点で表示します。5段階回答の平均を、（平均点−1）÷4×100で換算し、四捨五入しています。0点に近いほどその傾向を選ぶ頻度が低く、100点に近いほど高いことを表します。</p><p><b>目安：</b>0〜19点＝かなり低い／20〜39点＝やや低い／40〜59点＝中間／60〜79点＝やや高い／80〜100点＝かなり高い。強み点が高いことは本人が強みとして自覚する行動が多いこと、負担点が高いことは困りやすい場面を多く自覚していることを示します。負担点が高くても、本人の能力不足を意味するものではありません。</p><p>※強み点と負担点は別々の尺度です。合計して100点にするものではなく、両方が高い場合もあります。</p></div></div>
 <div class="section" id="advancedProfile"><div class="eyebrow">01-B · VISUAL PROFILE</div><h2>12領域レーダープロフィール</h2><p class="muted small">強み傾向と負担傾向を別々の図で表示します。点数は自己回答の傾向です。</p><div class="two"><div class="insight"><h3>強み傾向</h3><div id="radarStrength"></div></div><div class="insight"><h3>負担傾向</h3><div id="radarFriction"></div></div></div></div>
@@ -84,8 +84,6 @@ h3{color:var(--navy);font-size:17px;margin:4px 0 7px}
 <div class="section" id="strengthMap"><div class="eyebrow">04-B · STRENGTH APPLICATION</div><h2>強みの活用マップ</h2><div id="strengthMapContent"></div></div>
 <div class="section" id="burdenConditions"><div class="eyebrow">05-B · LOAD CONDITIONS</div><h2>負担が生じやすい条件と予防策</h2><div id="burdenContent"></div></div>
 <div class="section" id="workplaceSupport"><div class="eyebrow">06-B · WORKPLACE SUPPORT</div><h2>職場での具体的なサポート提案</h2><div id="supportContent"></div></div>
-<div class="section" id="consistency"><div class="eyebrow">07-B · RESPONSE REVIEW</div><h2>回答パターン・一貫性の確認</h2><div id="consistencyContent"></div></div>
-<div class="section" id="reportViews"><div class="eyebrow">08-B · REPORT VIEWS</div><h2>本人用・管理者用レポート</h2><div class="actions no-print"><button class="secondary" onclick="setReportView('individual')">本人用表示</button><button class="secondary" onclick="setReportView('manager')">管理者用表示</button><button class="secondary" onclick="setReportView('all')">すべて表示</button></div><div id="managerReport" class="insight"></div><p class="muted small">管理者用は本人の同意を得て共有する職場環境改善向けの要約です。採用・昇進・配置の自動判定には使用しないでください。</p></div>
 <div class="section" id="actionPlan"><div class="eyebrow">09-B · ACTION PLAN</div><h2>本人に合わせた行動プラン</h2><div id="actionPlanContent"></div></div>
 <div class="section"><div class="eyebrow">02 · PERSONALIZED SYNTHESIS</div><h2>あなたの回答を組み合わせた個別分析</h2><p class="muted small">AIは使用せず、回答データをこのブラウザ内で集計します。12領域の傾向、具体的な回答項目、仕事場面で選んだ対応を組み合わせ、あらかじめ設計した分析ルールから個別コメントを作成します。</p><div id="personalized"></div></div>
 <div class="section"><div class="eyebrow">02 · STRENGTH HYPOTHESES</div><h2>活かしやすい強みの仮説</h2><div id="strengths"></div></div>
@@ -237,7 +235,7 @@ function buildReport(){
  let strengths=flat.filter((x,i)=>x.kind==='strength'&&answers[i]>=4),frictions=flat.filter((x,i)=>x.kind==='friction'&&answers[i]>=4);
  let n=Object.keys(answers).length, sn=Object.keys(scenarioAnswers).length;
  document.getElementById('metrics').innerHTML=`<div class="metric"><b>${n}/${flat.length}</b><span>基本質問の回答</span></div><div class="metric"><b>${sn}/${DATA.scenarios.length}</b><span>仕事場面の回答</span></div><div class="metric"><b>${strengths.length}</b><span>強み側で高く回答</span></div><div class="metric"><b>${frictions.length}</b><span>負担側で高く回答</span></div>`;
- document.getElementById('intro').textContent='この結果は、12領域の回答点・個別項目・18の仕事場面で選んだ対応を組み合わせ、ブラウザ内の固定ルールで生成しています。強みだけでなく負担傾向と本人の希望も反映し、結果の根拠となる回答を確認できます。タイプ名や候補は固定的な判定ではなく、実際の経験と照らして活用してください。';
+ document.getElementById('intro').textContent='この結果は、本人の自己回答から見える仕事上の傾向を整理したものです。AIは使用せず、回答の組み合わせをブラウザ内の分析ルールで読み取り、領域ごとの強み・負担・具体的な回答・仕事場面で選んだ対応を組み合わせて提案しています。タイプ名だけで決めつけず、実際の経験と照らして活用してください。';
  let domainStats=DATA.domains.map((d,di)=>{
    let a=flat.map((x,i)=>({x,i})).filter(z=>z.x.di===di);
    return {name:d[0],st:mean(a.filter(z=>z.x.kind==='strength').map(z=>answers[z.i]).filter(v=>v!==undefined)),fr:mean(a.filter(z=>z.x.kind==='friction').map(z=>answers[z.i]).filter(v=>v!==undefined))};
@@ -270,6 +268,7 @@ function buildReport(){
  DATA.scenarios.forEach((s,i)=>{let choice=s[1][scenarioAnswers[i]];if(!choice)return;let key=/メモ|記録|チェックリスト|一覧|資料|文書|ボード|予定表/.test(choice)?'記録・可視化して進める':/相談|責任者|共有|分担|担当者|打ち合わせ|一緒/.test(choice)?'周囲と確認・協力して進める':/見本|実演|試し|体験|具体例/.test(choice)?'見本や実践から学ぶ':/休憩|区切|一つずつ|時間帯|小さく/.test(choice)?'作業を区切り負担を調整する':/目的|理由|自分で|考える|比較/.test(choice)?'目的を理解して自分で考える':'要点や基準を確認して進める';scenarioPatterns[key]=(scenarioPatterns[key]||0)+1;});
  let scenarioLeaders=Object.entries(scenarioPatterns).sort((a,b)=>b[1]-a[1]).slice(0,3);
  let scenarioCards=DATA.scenarios.map((s,i)=>{let choice=s[1][scenarioAnswers[i]];return choice?`<div class="detail"><b>${i+1}. ${esc(s[0])}</b><br><span>選択：${esc(choice)}</span><p>職場での活かし方：${esc(scenarioSupport(choice))}</p></div>`:''}).filter(Boolean);
+ document.getElementById('scenarioReport').innerHTML='<h3>回答から見える、取り組みやすい進め方</h3>'+scenarioLeaders.map(([k,v])=>`<div class="insight"><b>${esc(k)}</b><p class="muted small">${DATA.scenarios.length}の仕事場面のうち ${v} 回、この方法に関連する選択肢を選んでいます。本人の希望を確認し、実際の業務で試す候補にしてください。</p></div>`).join('')+'<h3>選択した対応と個別の活かし方</h3>'+scenarioCards.join('');
  // 総合サマリー：全体像・強み・負担・優先アクションを一枚に整理
  const summaryStrengthNames=topStrength.slice(0,3).map(d=>d.name);
  const summaryFrictionNames=topFriction.slice(0,3).map(d=>d.name);
@@ -343,7 +342,6 @@ function buildReport(){
  document.getElementById('personalized').innerHTML=synthesis.join('');
  document.getElementById('strengths').innerHTML=topStrengthItems.length?topStrengthItems.map(x=>`<div class="insight"><div class="eyebrow">${esc(x.domain)}</div><b>${esc(x.text)}</b><p class="muted small">高く回答した強み候補です。実際に役立った業務や、周囲から評価された経験と照らして確認してください。</p></div>`).join(''):'<p class="muted">強み側で高く回答した項目はありません。中間回答や本人が誇りに思う経験も振り返ってください。</p>';
  document.getElementById('frictions').innerHTML=topFrictionItems.length?topFrictionItems.map(x=>`<div class="insight"><div class="eyebrow">${esc(x.domain)}</div><b>${esc(x.text)}</b><p>試せる工夫：${esc(supportFor(x))}</p></div>`).join(''):'<p class="muted">負担側で高く回答した項目はありません。負担がないという意味ではないため、本人の実感を確認してください。</p>';
- document.getElementById('scenarioReport').innerHTML='<h3>回答から見える、取り組みやすい進め方</h3>'+scenarioLeaders.map(([k,v])=>`<div class="insight"><b>${esc(k)}</b><p class="muted small">${DATA.scenarios.length}の仕事場面のうち ${v} 回、この方法に関連する選択肢を選んでいます。本人の希望を確認し、実際の業務で試す候補にしてください。</p></div>`).join('')+'<h3>選択した対応と個別の活かし方</h3>'+scenarioCards.join('');
  let tips=[...new Set(topFrictionItems.slice(0,5).map(supportFor))];
  if(scenarioLeaders.length)tips.push('仕事場面で本人が選んだ進め方（'+scenarioLeaders.map(x=>x[0]).join('・')+'）を、まず一つの業務で試して効果を確認する。');
  let selectedSupport=[...new Set(DATA.scenarios.map((sc,i)=>scenarioAnswers[i]===undefined?'':scenarioSupport(sc[1][scenarioAnswers[i]])).filter(Boolean))].slice(0,3);tips.push(...selectedSupport);
@@ -363,131 +361,113 @@ function radarSvg(values,color,label){
  return `<svg viewBox="0 0 340 300" role="img" aria-label="${label}" style="width:100%;height:auto">${rings}${axes}<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${color}" fill-opacity=".18" stroke="${color}" stroke-width="2.5"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${color}"/>`).join('')}${labels}</svg><ol class="small">${values.map((v,i)=>`<li>${esc(DATA.domains[i][0])}：${v===null?'—':v+'点'}</li>`).join('')}</ol>`;
 }
 function renderAdvancedReport(domainStats,topStrength,topFriction,topStrengthItems,topFrictionItems,scenarioLeaders){
- const to100=v=>v===null?null:Math.round((v-1)/4*100);
- const st=domainStats.map(d=>to100(d.st)),fr=domainStats.map(d=>to100(d.fr));
+ const to100=v=>v===null?null:Math.round((v-1)/4*100),st=domainStats.map(d=>to100(d.st)),fr=domainStats.map(d=>to100(d.fr));
  document.getElementById('radarStrength').innerHTML=radarSvg(st,'#287b70','強み傾向');
  document.getElementById('radarFriction').innerHTML=radarSvg(fr,'#b68a45','負担傾向');
  const hs=topStrength.map(x=>x.name),hf=topFriction.map(x=>x.name);
- const highStrength=domainStats.filter(d=>d.st!==null&&d.st>=3.6).sort((a,b)=>b.st-a.st);
- const highFriction=domainStats.filter(d=>d.fr!==null&&d.fr>=3.6).sort((a,b)=>b.fr-a.fr);
- const lowStrength=domainStats.filter(d=>d.st!==null&&d.st<2.6).sort((a,b)=>a.st-b.st);
- const supportText=scenarioLeaders.map(x=>x[0]);
- const strengthNames=highStrength.slice(0,3).map(x=>x.name);
- const frictionNames=highFriction.slice(0,3).map(x=>x.name);
- const profileLabel=(()=>{
-   const s=highStrength[0]?.name||''; const f=highFriction[0]?.name||''; const pref=supportText[0]||'';
-   if(!s&&!f)return '回答の傾向を探索するプロフィール';
-   if(s&&f)return `${s}を活かしながら、${f}の負担条件を整えるプロフィール`;
-   if(s)return `${s}の強みを軸に活かし方を探るプロフィール`;
-   return `${f}の負担条件を先に整えるプロフィール`;
- })();
- let patterns=[];
- if(strengthNames.length||frictionNames.length){
-   patterns.push(`<div class="insight"><b>今回の回答から組み立てたプロフィール</b><h3>${esc(profileLabel)}</h3><p>強み側で高かった領域：${strengthNames.map(esc).join('・')||'明確な上位領域なし'}。</p><p>負担側で高かった領域：${frictionNames.map(esc).join('・')||'明確な上位領域なし'}。</p><p>この組み合わせは固定的なタイプ判定ではなく、今回の回答に現れた傾向の要約です。</p></div>`);
- }
- const mixed=domainStats.filter(d=>d.st!==null&&d.fr!==null&&to100(d.st)>=60&&to100(d.fr)>=60);
- if(mixed.length)patterns.push(`<div class="insight"><b>力を発揮できる一方で、条件によって負担も出る領域</b><p>${mixed.map(d=>`${esc(d.name)}（強み${to100(d.st)}点・負担${to100(d.fr)}点）`).join('、')}</p><p>同じ領域でも、時間の余裕・業務量・中断の有無・相手や役割によって経験が変わる可能性があります。高く回答した具体的な項目を見比べてください。</p></div>`);
- if(scenarioLeaders.length)patterns.push(`<div class="insight"><b>職場場面で選びやすかった進め方</b><p>${scenarioLeaders.map(x=>`${esc(x[0])}（${x[1]}件）`).join('、')}</p><p>これは本人が役立つと感じた方法の選択傾向です。強み・負担の点数と合わせて、実際に使えるかを確かめます。</p></div>`);
- document.getElementById('patternContent').innerHTML=patterns.join('')||'<p>今回の回答では、強み・負担のいずれにも明確な偏りが少ない結果でした。中間的な回答も含め、実際の経験から特徴を探してください。</p>';
-
- // 役割候補は「強み」「関連する負担」「本人が選んだ進め方」を合わせて提示
- const roleDefs=[
-  {name:'説明・教育・情報整理',domains:['言語理解・説明','記憶・情報保持'],tasks:'説明資料づくり、手順の整理、知識共有、教育補助',supports:['記録・可視化して進める','見本や実践から学ぶ','要点や基準を確認して進める']},
-  {name:'図表・実物・配置を扱う業務',domains:['視覚理解・空間把握','注意・集中・確認'],tasks:'見本を使った作業、配置確認、視覚情報の整理、点検補助',supports:['見本や実践から学ぶ','記録・可視化して進める']},
-  {name:'点検・品質確認',domains:['注意・集中・確認','論理的思考・問題解決'],tasks:'チェック、照合、品質確認、原因の整理',supports:['作業を区切り負担を調整する','記録・可視化して進める','要点や基準を確認して進める']},
-  {name:'計画・進行・段取り',domains:['計画・段取り・時間管理','記憶・情報保持'],tasks:'準備、進捗確認、期限管理、業務の見通しづくり',supports:['記録・可視化して進める','周囲と確認・協力して進める']},
-  {name:'改善・課題解決',domains:['論理的思考・問題解決','柔軟性・変化への対応'],tasks:'業務改善、原因分析、方法の比較、小さな試行',supports:['目的を理解して自分で考える','見本や実践から学ぶ']},
-  {name:'対人支援・相談対応',domains:['対人理解・共感・関係づくり','言語理解・説明'],tasks:'相談、案内、支援、相手に合わせた情報提供',supports:['周囲と確認・協力して進める','要点や基準を確認して進める']},
-  {name:'連携・調整・チーム運営',domains:['伝達・協働・チームワーク','計画・段取り・時間管理'],tasks:'情報共有、役割調整、チーム内の進捗確認',supports:['周囲と確認・協力して進める','記録・可視化して進める']},
-  {name:'継続運用・自律的な実務',domains:['実行・継続・主体性','自己理解・ストレス対処・成長'],tasks:'定型業務の運用、手順の定着、振り返り、継続的な改善',supports:['目的を理解して自分で考える','作業を区切り負担を調整する']}
- ];
- const roleScores=roleDefs.map(r=>{
-   const ds=r.domains.map(n=>domainStats.find(d=>d.name===n)).filter(Boolean);
-   const sv=ds.map(d=>d.st).filter(v=>v!==null),fv=ds.map(d=>d.fr).filter(v=>v!==null);
-   const s=sv.length?sv.reduce((a,b)=>a+b,0)/sv.length:null;
-   const f=fv.length?fv.reduce((a,b)=>a+b,0)/fv.length:null;
-   const pref=supportText.filter(x=>r.supports.includes(x)).length;
-   const score=(s===null?0:s*0.62)+(pref*0.22)-(f===null?0:Math.max(0,f-3)*0.16);
-   return {...r,s,f,pref,score};
- }).sort((a,b)=>b.score-a.score);
- document.getElementById('roleContent').innerHTML=roleScores.slice(0,5).map((r,i)=>{
-   const evidence=`関連する強み傾向：${r.s===null?'未算出':Math.round((r.s-1)/4*100)+'点'} ／ 関連する負担傾向：${r.f===null?'未算出':Math.round((r.f-1)/4*100)+'点'} ／ 選択した進め方との重なり：${r.pref}件`;
-   const cautions=r.f!==null&&r.f>=3.6?'関連領域の負担傾向も高めです。役割を担う場合は、負担を減らす条件を同時に検討してください。':'実際の業務で小さく試し、本人の希望や経験と合うか確認してください。';
-   return `<div class="insight"><b>${i+1}. ${esc(r.name)}</b><p>${esc(r.tasks)}</p><p class="small muted">${esc(evidence)}</p><p>${cautions}</p></div>`;
- }).join('')+'<p class="notice">候補は回答の組み合わせから作った検討材料です。職務能力・職種適性・配置可否を判定するものではありません。</p>';
-
- document.getElementById('strengthMapContent').innerHTML=topStrengthItems.map(x=>{
-   const relevant=roleDefs.filter(r=>r.domains.includes(x.domain)).map(r=>r.name).slice(0,3);
-   return `<div class="detail"><b>${esc(x.domain)}</b>：${esc(x.text)}<p>活用候補：${relevant.map(esc).join('・')||'実際に役立った業務を振り返る'}。この行動が役立った具体的な場面と、そのとき整っていた条件を記録してください。</p></div>`;
- }).join('')||'<p>強み側の高い回答はありませんでした。中間回答や本人が大切にしている経験も確認してください。</p>';
- const burden=topFrictionItems.map(x=>`<div class="detail"><b>${esc(x.domain)}</b><p>${esc(x.text)}</p><p>回答項目に対応する工夫：${esc(supportFor(x))}</p></div>`).join('');
+ // 36種類の特徴パターン：12領域それぞれに「強み優位・負担優位・両方高い」の3パターンを用意。
+ // その人の回答点と実際の選択に合致したものだけを表示し、固定タイプに当てはめない。
+ const patternCatalog=[];
+ const patternHints={
+ '言語理解・説明':['要点をつかみ、説明や共有に活かす','専門用語や情報量を調整すると理解しやすい','伝える力を活かしつつ、情報の受け取り方を整える'],
+ '視覚理解・空間把握':['図・見本・配置を手がかりに全体像をつかむ','情報の配置や見せ方を整えると取り組みやすい','視覚的な理解力を活かし、情報の探しやすさを確保する'],
+ '記憶・情報保持':['経験や手順を蓄積して次の仕事に活かす','記録やチェックリストで覚える負荷を分散する','経験を活かしながら、外部メモで抜けを防ぐ'],
+ '論理的思考・問題解決':['比較・原因整理を通じて課題解決に取り組む','判断材料や優先基準を先に明確にする','考える力を活かしつつ、判断条件を整理する'],
+ '注意・集中・確認':['集中と確認の力を活かせる時間・環境を確保する','中断や時間圧を調整し、確認工程を設計する','正確さを活かしながら、速度とのバランスを整える'],
+ '計画・段取り・時間管理':['見通しや優先順位を組み立てて進める','期限・順番・着手点を見える形にする','段取り力を活かしつつ、変更時の再計画を支える'],
+ '実行・継続・主体性':['自分で着手し、継続して進める力を活かす','最初の一歩や中間確認を小さく設定する','主体性を活かしながら、継続しやすい区切りを作る'],
+ '柔軟性・変化への対応':['状況に合わせて方法を変える力を活かす','変更理由と新しい手順を事前に共有する','柔軟さを活かしつつ、切り替えの見通しを確保する'],
+ '対人理解・共感・関係づくり':['相手の状況をくみ取り、関係づくりに活かす','対人負荷を調整し、一人で抱えない相談経路を作る','共感力を活かしながら、感情的な負担をケアする'],
+ '伝達・協働・チームワーク':['情報共有や役割調整を通じて協働する','役割・責任・報告先を明確にする','協働力を活かしつつ、調整負担を分散する'],
+ '環境・感覚・働きやすさ':['力を発揮しやすい環境条件を把握して活用する','音・光・温度・人の出入りなどを調整する','環境への気づきを活かし、刺激と作業条件を整える'],
+ '自己理解・ストレス対処・成長':['振り返りを次の工夫や成長につなげる','負担の早期サインと相談のタイミングを決める','自己理解を活かし、無理のない成長方法を選ぶ']};
+ domainStats.forEach(d=>{
+   const st=to100(d.st), fr=to100(d.fr), hints=patternHints[d.name]||[];
+   const defs=[
+    {type:'strength',ok:st!==null&&st>=60&&(fr===null||fr<60),title:'強みを軸に活かすパターン',body:hints[0]},
+    {type:'friction',ok:fr!==null&&fr>=60&&(st===null||st<60),title:'負担条件を先に整えるパターン',body:hints[1]},
+    {type:'both',ok:st!==null&&fr!==null&&st>=60&&fr>=60,title:'強みと負担が同時に表れるパターン',body:hints[2]}
+   ];
+   defs.forEach((q,i)=>patternCatalog.push({...q,domain:d.name,st,fr,rank:(q.ok?100:0)+(i===2?2:0)}));
+ });
+ const matchedPatterns=patternCatalog.filter(x=>x.ok).sort((a,b)=>b.rank-a.rank).slice(0,6);
+ let patterns=matchedPatterns.map((p,i)=>`<div class="insight"><div class="eyebrow">特徴 ${i+1} · ${esc(p.domain)}</div><b>${esc(p.title)}</b><p>${esc(p.body)}</p><p class="small muted">回答根拠：強み傾向 ${p.st===null?'未算出':p.st+'点'} ／ 負担傾向 ${p.fr===null?'未算出':p.fr+'点'}</p></div>`);
+ if(scenarioLeaders.length)patterns.push(`<div class="insight"><div class="eyebrow">仕事場面の選択との組み合わせ</div><b>選びやすかった進め方</b><p>${scenarioLeaders.map(x=>`${esc(x[0])}（${x[1]}件）`).join('、')}が上位でした。上の特徴と合わせて、実際の業務で役立つかを確かめてください。</p></div>`);
+ document.getElementById('patternContent').innerHTML=patterns.join('')||'<p>今回の回答では、明確な特徴パターンを絞り込めませんでした。中間的な回答も含め、実際の経験と照らして確認してください。</p>';
+ const roleMap={
+ '言語理解・説明':['説明・教育・文書作成','情報を整理して伝える役割'],'視覚理解・空間把握':['図表・見本・配置を活用する業務','現物や視覚情報を確認する役割'],
+ '記憶・情報保持':['経験や手順を活かす定型業務','知識・手順を蓄積する役割'],'論理的思考・問題解決':['原因分析・改善検討','比較・検証・判断材料の整理'],
+ '注意・集中・確認':['確認・点検・品質チェック','集中時間を確保できる専門作業'],'計画・段取り・時間管理':['進行管理・準備・段取り','期限や優先順位を整理する役割'],
+ '実行・継続・主体性':['継続的な運用・実務推進','自律的に進められる担当業務'],'柔軟性・変化への対応':['変化に応じた調整・改善','複数の方法を試す業務'],
+ '対人理解・共感・関係づくり':['相談対応・支援・関係づくり','相手の状況をくみ取る役割'],'伝達・協働・チームワーク':['連携・調整・情報共有','役割分担のあるチーム業務'],
+ '環境・感覚・働きやすさ':['環境条件を整える業務','道具や作業環境の改善'],'自己理解・ストレス対処・成長':['振り返り・学習・改善活動','経験を活かした後輩支援']};
+ const roles=topStrength.flatMap(d=>roleMap[d.name]||[]).slice(0,6);
+ document.getElementById('roleContent').innerHTML=(roles.map((r,i)=>`<div class="insight"><b>${i+1}. ${esc(r)}</b><p>関連する強み傾向を活かせる可能性がある役割候補です。経験・資格・業務要件・本人の希望と照らして確認してください。</p></div>`).join('')||'<p>強みの回答傾向が明確になると候補を表示します。</p>')+'<p class="notice">職種適性の判定ではなく、役割を検討するための仮説です。</p>';
+ document.getElementById('strengthMapContent').innerHTML=topStrengthItems.map(x=>`<div class="detail"><b>${esc(x.domain)}</b>：${esc(x.text)}<p>活用の問い：この行動が役立った業務は何か、どの条件が整っていたか、再現するには何を準備できるか。</p></div>`).join('')||'<p>強み側の高い回答はありませんでした。</p>';
+ const burden=topFrictionItems.map(x=>`<div class="detail"><b>${esc(x.domain)}</b><p>${esc(x.text)}</p><p>予防の工夫：${esc(supportFor(x))}</p></div>`).join('');
  document.getElementById('burdenContent').innerHTML=burden||'<p>負担側の高い回答はありません。負担がないと断定せず、本人の実感も確認してください。</p>';
  const supports=[...new Set(topFrictionItems.map(supportFor))];
- if(scenarioLeaders.length)supports.push('本人が選んだ進め方（'+scenarioLeaders.map(x=>x[0]).join('・')+'）を、関連する業務で試す。');
+ if(scenarioLeaders.length)supports.push('本人が選んだ支援方法（'+scenarioLeaders.map(x=>x[0]).join('・')+'）を、対象業務を決めて試す。');
  document.getElementById('supportContent').innerHTML=(supports.map((x,i)=>`<div class="detail"><b>提案 ${i+1}</b><p>${esc(x)}</p></div>`).join('')||'<p>本人と相談し、業務上の支援ニーズを具体化してください。</p>')+'<p class="notice">本人の同意を得て試行し、本人の負担感と業務上の効果を一緒に確認してください。</p>';
- const split=domainStats.filter(d=>d.st!==null&&d.fr!==null&&Math.abs(to100(d.st)-to100(d.fr))>=40);
- const unanswered=flat.length-Object.keys(answers).length,scenarioUnanswered=DATA.scenarios.length-Object.keys(scenarioAnswers).length;
- const answerDist=[5,4,3,2,1].map(v=>({v,n:Object.values(answers).filter(x=>x===v).length}));
- document.getElementById('consistencyContent').innerHTML=`<div class="insight"><b>強み・負担の両方が高い領域</b><p>${mixed.map(d=>`${esc(d.name)}（強み${to100(d.st)}点・負担${to100(d.fr)}点）`).join('、')||'該当領域なし'}</p><p>回答の矛盾や誤りとは限りません。行動はできても条件によって負担が生じることがあります。</p></div><div class="insight"><b>強みと負担の差が大きい領域</b><p>${split.map(d=>`${esc(d.name)}（強み${to100(d.st)}点・負担${to100(d.fr)}点）`).join('、')||'大きな差はありません'}</p><p>同じ領域内の質問内容を見比べ、どの場面で差が生じているか確認してください。</p></div><div class="insight"><b>回答状況の確認</b><p>基本質問：${flat.length-unanswered}/${flat.length}問回答。職場場面：${DATA.scenarios.length-scenarioUnanswered}/${DATA.scenarios.length}問回答。</p><p>回答の分布：${answerDist.map(x=>`${x.v}点相当 ${x.n}件`).join('／')}。</p><p>これは回答の傾向を見直すための情報であり、誠実さ・正確さ・信頼性を判定する指標ではありません。</p></div>`;
- document.getElementById('managerReport').innerHTML=`<h3>職場環境改善に向けた共有用要約</h3><p><b>本人が強みとして回答した領域：</b>${hs.map(esc).join('、')||'明確な上位領域なし'}</p><p><b>本人が負担として回答した領域：</b>${hf.map(esc).join('、')||'明確な上位領域なし'}</p><p><b>本人が選んだ進め方：</b>${scenarioLeaders.map(x=>`${esc(x[0])}（${x[1]}件）`).join('、')||'選択傾向を確認'}</p><p><b>役割検討の候補：</b>${roleScores.slice(0,3).map(r=>esc(r.name)).join('、')||'本人の希望と経験から確認'}</p><p><b>面談で確認すること：</b>本人が活かしたい強み、負担が生じる具体的条件、試してよい支援、共有範囲、見直し時期。</p><p class="muted small">本人の同意を得た範囲で共有してください。人事判断の自動化には使用しないでください。</p>`;
- const acts=[...supports.slice(0,2)];
- if(topStrengthItems[0])acts.push('「'+topStrengthItems[0].domain+'」の強み回答に関連する業務を一つ選び、活かせる条件を記録する。');
- if(topFrictionItems[0])acts.push('「'+topFrictionItems[0].domain+'」の負担回答に関連する場面を一つ選び、上記の工夫を短期間試す。');
- if(!acts.length)acts.push('本人がうまく進められた仕事を一つ選び、役立った条件を記録する。');
- document.getElementById('actionPlanContent').innerHTML=`<h3>まず取り組むこと</h3><ul>${acts.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>1〜2週間以内</h3><ul>${acts.slice(2,4).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>本人の希望に合わせて、試したい工夫を一つ決める。</li>'}</ul><h3>振り返り</h3><ul><li>本人の負担感、仕事の進めやすさ、成果、周囲との連携を確認する。</li><li>役立った方法は続け、合わなかった方法は本人と相談して調整する。</li></ul>`;
+ const acts=[...supports.slice(0,3),'本人が活かしたい強みを一つ選び、実際の業務で試す。','2週間後に負担感・成果・時間・連携のしやすさを振り返る。'];
+ document.getElementById('actionPlanContent').innerHTML=`<h3>明日から</h3><ul>${acts.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>2週間以内</h3><ul>${acts.slice(2,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>振り返り</h3><ul><li>役立った点・負担が減った点・合わなかった点を本人と確認する。</li><li>効果があれば続け、合わなければ別の方法を試す。</li></ul>`;
 
- // 相性マトリクス：強み・負担・選択した進め方の3方向で表示
- const fitDefs=[
-  ['一人で集中して進める',['注意・集中・確認','論理的思考・問題解決'],['作業を区切り負担を調整する','記録・可視化して進める'],'中断の少なさ、まとまった作業時間'],
-  ['チームで相談・調整する',['伝達・協働・チームワーク','対人理解・共感・関係づくり'],['周囲と確認・協力して進める'],'相談相手、役割分担、情報共有の機会'],
-  ['手順や見通しが明確な仕事',['計画・段取り・時間管理','記憶・情報保持'],['記録・可視化して進める','要点や基準を確認して進める'],'手順書、優先順位、予定の事前共有'],
-  ['変化や臨機応変さがある仕事',['柔軟性・変化への対応','実行・継続・主体性'],['目的を理解して自分で考える','見本や実践から学ぶ'],'変更理由の共有、切り替え時間、裁量'],
-  ['説明・教育・対人支援',['言語理解・説明','対人理解・共感・関係づくり'],['周囲と確認・協力して進める','見本や実践から学ぶ'],'相手との接点、説明準備、相談できる体制'],
-  ['点検・改善・課題解決',['注意・集中・確認','論理的思考・問題解決'],['記録・可視化して進める','目的を理解して自分で考える'],'確認基準、改善提案の機会、集中環境'],
-  ['視覚情報・実物を扱う仕事',['視覚理解・空間把握','環境・感覚・働きやすさ'],['見本や実践から学ぶ','記録・可視化して進める'],'見本・図表・配置・道具の活用'],
-  ['振り返りながら成長する仕事',['自己理解・ストレス対処・成長','実行・継続・主体性'],['目的を理解して自分で考える','周囲と確認・協力して進める'],'定期的な振り返り、具体的なフィードバック']
+ // 自分の取扱説明書：上位傾向と本人が選んだ支援方法を、日常で使える文章に整理
+ const manualStrength = hs.slice(0,3);
+ const manualFriction = hf.slice(0,3);
+ const manualSupport = scenarioLeaders.slice(0,3).map(x=>x[0]);
+ const manualItems = topStrengthItems.slice(0,3).map(x=>x.text);
+ const manualBurdenItems = topFrictionItems.slice(0,3).map(x=>x.text);
+ document.getElementById('userManualContent').innerHTML = `
+ <div class="insight"><h3>私の持ち味として活かせそうなこと</h3><p>${manualStrength.map(esc).join('・') || '現時点では上位の強み傾向が明確ではありません。うまくいった経験から探してみましょう。'}</p>${manualItems.length?'<ul>'+manualItems.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}</div>
+ <div class="insight"><h3>負担が重なりやすいかもしれないこと</h3><p>${manualFriction.map(esc).join('・') || '上位の負担傾向は明確ではありません。困る場面があれば、その状況を振り返ってください。'}</p>${manualBurdenItems.length?'<ul>'+manualBurdenItems.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}</div>
+ <div class="insight"><h3>周囲にこう関わってもらえると助かる</h3><ul>${(manualSupport.length?manualSupport:['依頼内容・期限・優先順位を確認してから着手する']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="callout mint"><b>職場で伝えるときの例</b><p>「私は${manualStrength[0]||'自分の得意な進め方'}を活かせる場面で力を発揮しやすいです。一方、${manualFriction[0]||'状況によって'}は負担になることがあるため、${manualSupport[0]||'具体的な手順や優先順位を確認できること'}があると取り組みやすくなります。」</p></div>
+ <p class="muted small">これは固定的な性格説明ではありません。仕事・体調・経験・チームによって変化します。本人が違うと感じる箇所は修正してください。</p>`;
+
+ // 仕事の相性マトリクス：12領域の得点を仕事の進め方の仮説に変換
+ const fitDefs = [
+ ['一人で集中して進める', ['注意・集中・確認','論理的思考・問題解決'], '中断の少なさ、まとまった作業時間'],
+ ['チームで相談・調整する', ['伝達・協働・チームワーク','対人理解・共感・関係づくり'], '相談相手、役割分担、情報共有の機会'],
+ ['手順や見通しが明確な仕事', ['計画・段取り・時間管理','記憶・情報保持'], '手順書、優先順位、予定の事前共有'],
+ ['変化や臨機応変さがある仕事', ['柔軟性・変化への対応','実行・継続・主体性'], '変更理由の共有、切り替え時間、裁量'],
+ ['説明・教育・対人支援', ['言語理解・説明','対人理解・共感・関係づくり'], '相手との接点、説明準備、相談できる体制'],
+ ['点検・改善・課題解決', ['注意・集中・確認','論理的思考・問題解決'], '確認基準、改善提案の機会、集中環境'],
+ ['視覚情報・実物を扱う仕事', ['視覚理解・空間把握','環境・感覚・働きやすさ'], '見本・図表・配置・道具の活用'],
+ ['振り返りながら成長する仕事', ['自己理解・ストレス対処・成長','実行・継続・主体性'], '定期的な振り返り、具体的なフィードバック']
  ];
- const fitRows=fitDefs.map(([label,domains,prefs,condition])=>{
-   const ds=domains.map(n=>domainStats.find(d=>d.name===n)).filter(Boolean);
-   const vals=ds.map(d=>d.st).filter(v=>v!==null),fvals=ds.map(d=>d.fr).filter(v=>v!==null);
-   const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,burden=fvals.length?fvals.reduce((a,b)=>a+b,0)/fvals.length:null;
-   const prefCount=scenarioLeaders.reduce((n,x)=>n+(prefs.includes(x[0])?x[1]:0),0);
-   let level=avg===null?'参考データ不足':avg>=3.6&&burden!==null&&burden>=3.6?'強みと負担の両面を確認':avg>=3.6?'試す価値がありそう':avg>=3?'条件を整えて試せそう':'本人の希望を聞きながら確認';
-   let note=burden!==null&&burden>=3.6?'関連する負担傾向も高めです。作業量や環境調整を同時に検討してください。': '実際の業務で小さく試し、本人の手応えを確認してください。';
-   return `<div class="insight"><div class="row" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(label)}</b><span class="pill">${level}</span></div><p class="small muted">関連領域：${domains.map(esc).join('・')} ／ 強み傾向：${avg===null?'—':Math.round((avg-1)/4*100)+'点'} ／ 負担傾向：${burden===null?'—':Math.round((burden-1)/4*100)+'点'} ／ 関連する場面選択：${prefCount}件</p><p>相性を確かめる条件：${esc(condition)}</p><p>${note}</p></div>`;
+ const fitRows = fitDefs.map(([label,domains,condition])=>{
+   const vals=domains.map(n=>{const d=domainStats.find(x=>x.name===n);return d?to100(d.st):null}).filter(v=>v!==null);
+   const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+   const level=avg===null?'参考データ不足':avg>=70?'相性を試す価値が高そう':avg>=50?'条件が合えば活かせそう':'環境や役割の工夫を確認したい';
+   const frVals=domains.map(n=>{const d=domainStats.find(x=>x.name===n);return d?to100(d.fr):null}).filter(v=>v!==null);
+   const burden=frVals.length?Math.round(frVals.reduce((a,b)=>a+b,0)/frVals.length):null;
+   return `<div class="insight"><div class="row" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(label)}</b><span class="pill">${level}</span></div><p class="small muted">関連領域：${domains.map(esc).join('・')} ／ 強み傾向の参考値：${avg===null?'—':avg+'点'} ／ 負担傾向の参考値：${burden===null?'—':burden+'点'}</p><p>相性を確かめる条件：${esc(condition)}</p></div>`;
  });
- document.getElementById('workFitMatrixContent').innerHTML=fitRows.join('')+'<p class="notice">相性は職種の適性判定ではありません。本人の希望・経験・資格・実際の業務要件と照らして確認してください。</p>';
+ document.getElementById('workFitMatrixContent').innerHTML=fitRows.join('')+'<p class="notice">点数は仕事の適性・能力・成果を測るものではありません。実際の仕事内容、本人の希望、経験、資格、職場条件を含めて話し合うための整理表です。</p>';
 
- // 取扱説明書・発揮条件も回答から抽出した根拠を使って構成
+ // 能力発揮条件：強みを活かす条件と負担を減らす条件を具体化
  const conditions=[];
  const addCond=(title,items)=>conditions.push(`<div class="insight"><h3>${title}</h3><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
  const instruction=[];
- if(scenarioLeaders.some(x=>/記録|可視化/.test(x[0])))instruction.push('要点・期限・優先順位を文字や一覧でも共有する。');
- if(scenarioLeaders.some(x=>/見本|実践/.test(x[0])))instruction.push('完成見本・具体例・短い実演を用意し、練習後に確認する。');
- if(scenarioLeaders.some(x=>/目的|自分で/.test(x[0])))instruction.push('目的と判断基準を共有し、進め方には適切な裁量を持てるようにする。');
- if(!instruction.length&&topFrictionItems.some(x=>/口頭|説明|指示/.test(x.text)))instruction.push('口頭説明の後に、要点・期限・次の行動を短く確認する。');
- if(!instruction.length)instruction.push('本人が理解しやすかった指示の形式を確認し、次の依頼で試す。');
+ if(scenarioLeaders.some(x=>/記録|可視化/.test(x[0])))instruction.push('口頭だけでなく、要点・期限・優先順位を文字や一覧でも共有する。');
+ if(scenarioLeaders.some(x=>/見本|実践/.test(x[0])))instruction.push('完成見本・具体例・短い実演を用意し、最初の一回を一緒に確認する。');
+ if(scenarioLeaders.some(x=>/目的|自分で/.test(x[0])))instruction.push('作業の目的と判断基準を共有し、進め方には適切な裁量を持てるようにする。');
+ if(!instruction.length)instruction.push('依頼時に「何を・いつまでに・どの程度まで」を明確にし、理解を確認する。');
  const environment=[];
- if((domainStats.find(d=>d.name==='注意・集中・確認')?.fr??1)>=3)environment.push('集中作業では中断や同時依頼を減らし、確認時間を確保する。');
- if((domainStats.find(d=>d.name==='環境・感覚・働きやすさ')?.fr??1)>=3)environment.push('音・光・温度・人の出入りなど、本人が負担を感じた要因を一つずつ調整する。');
- if(!environment.length)environment.push('本人が取り組みやすかった場所・時間帯・道具を確認し、再現できる条件を探す。');
+ if((domainStats.find(d=>d.name==='注意・集中・確認')?.fr??1)>=3)environment.push('集中が必要な作業では、可能な範囲で中断や同時依頼を減らし、確認時間を確保する。');
+ if((domainStats.find(d=>d.name==='環境・感覚・働きやすさ')?.fr??1)>=3)environment.push('音・光・温度・人の出入り・道具の使いやすさなど、本人が負担を感じる環境要因を一つずつ調整する。');
+ if(!environment.length)environment.push('本人が落ち着いて作業できた場所・時間帯・道具を確認し、再現できる条件を探す。');
  const pacing=[];
- if((domainStats.find(d=>d.name==='計画・段取り・時間管理')?.fr??1)>=3)pacing.push('優先順位と締め切りを一緒に整理し、急な変更時は新しい順番を明示する。');
- if((domainStats.find(d=>d.name==='実行・継続・主体性')?.fr??1)>=3)pacing.push('大きな仕事を最初の一手が分かる単位に分け、中間確認を設定する。');
+ if((domainStats.find(d=>d.name==='計画・段取り・時間管理')?.fr??1)>=3)pacing.push('優先順位と締め切りを一緒に整理し、急な変更があれば新しい順番を明示する。');
+ if((domainStats.find(d=>d.name==='実行・継続・主体性')?.fr??1)>=3)pacing.push('大きな仕事は最初の一手が分かる単位に分け、着手時点と中間確認を設定する。');
  if(!pacing.length)pacing.push('仕事量と所要時間の見通しを共有し、節目で進捗を確認する。');
- const collaboration=scenarioLeaders.length?scenarioLeaders.map(x=>'本人が選んだ「'+x[0]+'」を業務で試す。'):['相談先・確認相手・報告のタイミングを本人と決める。'];
+ const collaboration=manualSupport.length?manualSupport.map(x=>'本人が選んだ「'+x+'」を実際の業務で試す。'):['相談先・確認相手・報告のタイミングを明確にする。'];
  addCond('指示・情報の受け取り方',instruction);
  addCond('環境・集中しやすさ',environment);
  addCond('時間・ペース・段取り',pacing);
- addCond('協働・相談・フィードバック',collaboration);
- document.getElementById('performanceConditionsContent').innerHTML=conditions.join('')+'<p class="notice">回答から考えられる候補です。本人と相談し、一つか二つを試して効果を確認してください。</p>';
-}
-function setReportView(mode){
- const individual=['personalized','strengths','frictions','detail'];
- const manager=['managerReport','workplaceSupport','burdenConditions','environment','scenarioReport'];
- individual.forEach(id=>{const el=document.getElementById(id);if(el)el.closest('.section,.panel')?.classList.toggle('view-hidden',mode==='manager');});
- manager.forEach(id=>{const el=document.getElementById(id);if(el)el.closest('.section,.panel')?.classList.toggle('view-hidden',mode==='individual');});
- ['executiveSummary','meetingSheet','advancedProfile','patternAnalysis','roleSuggestions','userManual','workFitMatrix','performanceConditions','strengthMap','consistency','actionPlan'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('view-hidden',mode==='manager');});
+ addCond('協働・相談・フィードバック',collaboration.concat(['できた点と次に変える点を、具体的で短い言葉で共有する。']));
+ document.getElementById('performanceConditionsContent').innerHTML=conditions.join('')+'<p class="notice">まずは一つか二つの条件を短期間試し、本人の負担感と仕事の進めやすさを確認してください。すべての提案を一度に導入する必要はありません。</p>';
 }
 function saveProgress(showMessage){
  const data={questionnaireVersion:5,questionCount:flat.length,answers,scenarioAnswers,qi,si,name:document.getElementById('name')?.value||'',role:document.getElementById('role')?.value||'',purpose:document.getElementById('purpose')?.value||'',memo:document.getElementById('memo')?.value||'',savedAt:new Date().toISOString()};
@@ -513,5 +493,5 @@ function confirmReset(){
  answers={};scenarioAnswers={};qi=0;si=0;
  location.reload();
 }
-function download(){let out=['WORKSTYLE ATLAS PRO｜仕事特性プロファイル',document.getElementById('name').value,document.getElementById('role').value,new Date().toLocaleDateString('ja-JP'),'※独自の自己理解用質問票。医療診断・人事評価ではありません。回答の組み合わせから個別提案を生成します。'];DATA.domains.forEach((d,di)=>{out.push('',d[0]);d[1].forEach((x,xi)=>{let idx=flat.findIndex(z=>z.di===di&&z.xi===xi);out.push(x[0]+'：'+(answers[idx]?scale[answers[idx]-1][0]:'未回答'))})});out.push('','職場場面の選択');DATA.scenarios.forEach((s,i)=>out.push(s[0]+'：'+(s[1][scenarioAnswers[i]]||'未回答')));out.push('','総合サマリー',document.getElementById('executiveSummaryContent').innerText,'','面談・共有用サマリー',document.getElementById('meetingSheetContent').innerText,'','自分の取扱説明書',document.getElementById('userManualContent').innerText,'','仕事の相性マトリクス',document.getElementById('workFitMatrixContent').innerText,'','能力を発揮できる条件分析',document.getElementById('performanceConditionsContent').innerText,'','回答パターン分析',document.getElementById('patternContent').innerText,'','仕事・役割の候補',document.getElementById('roleContent').innerText,'','強みの活用マップ',document.getElementById('strengthMapContent').innerText,'','負担条件',document.getElementById('burdenContent').innerText,'','職場サポート',document.getElementById('supportContent').innerText,'','回答パターン確認',document.getElementById('consistencyContent').innerText,'','管理者用要約',document.getElementById('managerReport').innerText,'','行動プラン',document.getElementById('actionPlanContent').innerText,'','個別統合分析',document.getElementById('personalized').innerText,'','強み候補',document.getElementById('strengths').innerText,'','負担と支援策',document.getElementById('frictions').innerText,'','働きやすい環境の提案',document.getElementById('environment').innerText,'','仕事場面の分析',document.getElementById('scenarioReport').innerText,'','振り返りメモ',document.getElementById('memo').value);let blob=new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WORKSTYLE_ATLAS_PRO_レポート.txt';a.click();URL.revokeObjectURL(a.href)}
+function download(){let out=['WORKSTYLE ATLAS PRO｜仕事特性プロファイル',document.getElementById('name').value,document.getElementById('role').value,new Date().toLocaleDateString('ja-JP'),'※独自の自己理解用質問票。医療診断・人事評価ではありません。回答の組み合わせから個別提案を生成します。'];DATA.domains.forEach((d,di)=>{out.push('',d[0]);d[1].forEach((x,xi)=>{let idx=flat.findIndex(z=>z.di===di&&z.xi===xi);out.push(x[0]+'：'+(answers[idx]?scale[answers[idx]-1][0]:'未回答'))})});out.push('','職場場面の選択');DATA.scenarios.forEach((s,i)=>out.push(s[0]+'：'+(s[1][scenarioAnswers[i]]||'未回答')));out.push('','総合サマリー',document.getElementById('executiveSummaryContent').innerText,'','面談・共有用サマリー',document.getElementById('meetingSheetContent').innerText,'','自分の取扱説明書',document.getElementById('userManualContent').innerText,'','仕事の相性マトリクス',document.getElementById('workFitMatrixContent').innerText,'','能力を発揮できる条件分析',document.getElementById('performanceConditionsContent').innerText,'','回答の組み合わせから見える特徴',document.getElementById('patternContent').innerText,'','仕事・役割の候補',document.getElementById('roleContent').innerText,'','強みの活用マップ',document.getElementById('strengthMapContent').innerText,'','負担条件',document.getElementById('burdenContent').innerText,'','職場サポート',document.getElementById('supportContent').innerText,'','行動プラン',document.getElementById('actionPlanContent').innerText,'','個別統合分析',document.getElementById('personalized').innerText,'','強み候補',document.getElementById('strengths').innerText,'','負担と支援策',document.getElementById('frictions').innerText,'','働きやすい環境の提案',document.getElementById('environment').innerText,'','仕事場面の分析',document.getElementById('scenarioReport').innerText,'','振り返りメモ',document.getElementById('memo').value);let blob=new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WORKSTYLE_ATLAS_PRO_レポート.txt';a.click();URL.revokeObjectURL(a.href)}
 </script></body></html>
