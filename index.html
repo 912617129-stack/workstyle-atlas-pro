@@ -135,6 +135,73 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+
+/* REPORT READING EXPERIENCE */
+#report>.panel{max-width:100%;padding:clamp(18px,3vw,42px)}
+#report .resulthead{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);background:linear-gradient(125deg,#102f40 0%,#1c5b5c 62%,#397d6c 100%);color:#fff;border:0}
+#report .resulthead:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff25;border-radius:50%;right:-75px;top:-110px;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff08}
+#report .resulthead .pill{background:#ffffff20;color:#fff;border:1px solid #ffffff30}
+#report .resulthead h2{font-size:clamp(25px,4vw,38px);margin:18px 0 5px;color:#fff}
+#report .resulthead #rmeta{color:#dcebe6}
+#report .resulthead #intro{max-width:850px;color:#edf5f1;font-size:14px;line-height:1.9;position:relative;z-index:1}
+#report .metricgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 20px!important}
+#report .metric{min-width:0;padding:16px 13px;border-radius:14px;background:#fbfdfb}
+#report .metric b{font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+#report .metric span{display:block;line-height:1.45;margin-top:6px}
+.report-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0 30px;padding:12px;border:1px solid #dfe9e3;border-radius:16px;background:#f7faf8}
+.report-nav a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border-radius:10px;text-decoration:none;text-align:center;font-size:12px;font-weight:750;color:#24564f;background:#fff;border:1px solid #e4ece7}
+.report-nav a:hover{background:#e8f3ee;border-color:#a9c9b9}
+.report-guide{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:0 0 28px;border-radius:13px;background:#f5f7f5;border:1px solid #e4eae6;color:#52656b;font-size:13px}
+.report-guide strong{color:#193b49;white-space:nowrap}
+#report .section{padding-top:28px;margin-top:30px;border-top:1px solid #e6ede8;scroll-margin-top:18px}
+#report .section>.eyebrow{color:#8c7049;letter-spacing:.16em;font-weight:850}
+#report .section>h2{margin:5px 0 9px;font-size:clamp(22px,3vw,29px);color:#183747}
+#report .section>.muted.small{max-width:850px;line-height:1.8}
+#report .insight{padding:clamp(15px,2vw,22px);margin:12px 0;border-radius:15px;box-shadow:0 4px 16px #173c3510}
+#report .insight h3{margin:0 0 8px;color:#1d4a4c}
+#report .insight p{line-height:1.85}
+#report .two{gap:12px}
+#report .callout{padding:18px;border:1px solid #e0e9e4;line-height:1.85}
+#report .notice{padding:17px 19px;border-radius:13px;line-height:1.85}
+#report .score{grid-template-columns:minmax(110px,180px) minmax(60px,1fr) 50px}
+#report .bar{height:11px;border-radius:100px}
+#report .detail{padding:13px 4px;line-height:1.75}
+#report ul,#report ol{padding-left:1.35em}
+#report li{margin:5px 0;line-height:1.75}
+#report textarea{font:inherit;line-height:1.7}
+#report .section[id="executiveSummary"]{border-top:0;padding-top:6px}
+#report .section[id="executiveSummary"] .callout.mint{background:linear-gradient(120deg,#eaf4ee,#f5f8f4);border-color:#d6e7dc}
+#report .section[id="meetingSheet"]{background:#fbfcfb;border:1px solid #e4ebe6;border-radius:16px;padding:22px}
+#report .section[id="meetingSheet"] .section{border:0}
+#report .actions{position:relative}
+#report .actions button{min-width:145px}
+@media(max-width:850px){#report .metricgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.report-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+ #report>.panel{padding:15px}
+ #report .metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #report .metric:last-child{grid-column:1/-1}
+ .report-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}
+ .report-nav a{font-size:11px;min-height:40px}
+ .report-guide{display:block}
+ .report-guide strong{display:block;margin-bottom:4px}
+ #report .two{grid-template-columns:1fr}
+ #report .score{grid-template-columns:100px minmax(45px,1fr) 43px;gap:7px;font-size:12px}
+ #report .section{padding-top:22px;margin-top:24px}
+ #report .section[id="meetingSheet"]{padding:15px}
+}
+@media print{
+ body{background:#fff!important}
+ #report>.panel{padding:0!important;border:0!important}
+ #report .resulthead{background:#edf3ef!important;color:#183747!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #report .resulthead h2,#report .resulthead #intro,#report .resulthead #rmeta{color:#183747!important}
+ #report .report-nav,#report .no-print{display:none!important}
+ #report .section{break-inside:auto;page-break-inside:auto}
+ #report .insight,.metric,.callout,.notice{break-inside:avoid;page-break-inside:avoid;box-shadow:none!important}
+ #report .section h2{break-after:avoid}
+ #report .section[id="executiveSummary"],#report .section[id="advancedProfile"],#report .section[id="workFitMatrix"],#report .section[id="actionPlan"]{break-before:page;page-break-before:always}
+ #report .resulthead{break-after:avoid}
+}
+
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="brand">WORKSTYLE ATLAS PRO</div><h1>強みを、仕事の力に。<br>働きやすさを、チームの力に。</h1><p>仕事の進め方、情報の受け取り方、対人関係、環境との相性を多面的に振り返る、詳細セルフ理解プログラム。</p></div></header>
 <main class="wrap">
@@ -147,6 +214,15 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
 <section id="test" class="hidden"><div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:8px"><span class="pill" id="domain"></span><span class="muted small" id="counter"></span></div><div class="remaining-banner"><span>全体の未回答数（12領域＋仕事場面）</span><strong id="totalRemaining">残り84問</strong></div><div class="progress"><i id="progress"></i></div><div class="eyebrow">基本質問は1ページ10問ずつ表示します · すべて回答すると次へ進めます</div><p class="muted small">直近3〜6か月の普段の自分を思い浮かべて回答してください。質問は、同じ仕事上の行動に関係する複数の側面を確認できるよう整理しています。一時的な繁忙や体調不良の日だけで判断せず、複数の場面を振り返ってください。未回答の質問がある状態で次へ進むと、その質問があるページに戻ります。</p><p class="muted small">回答は5段階です。自分に最も近いものを選んでください。</p><div id="batchQuestions"></div><div class="nav no-print"><button class="secondary" onclick="previous()">戻る</button><button id="next" onclick="advance()" disabled>次へ</button></div></div></section>
 <section id="scenarios" class="hidden"><div class="panel"><span class="pill">職場場面の振り返り</span><h2>あなたにとって助けになる対応は？</h2><p class="muted">正解を選ぶ問題ではありません。複数の選択肢が役立つ場合もあります。最も自分に合うものを選んでください。</p><div class="remaining-banner"><span>全体の未回答数（12領域＋仕事場面）</span><strong id="totalRemainingScenario">残り84問</strong></div><div class="progress"><i id="sprogress"></i></div><div class="muted small" id="scount"></div><div class="question" id="stext"></div><div class="choices" id="sopts"></div><div class="nav no-print"><button class="secondary" onclick="sprevious()">戻る</button><button id="snext" onclick="sadvance()" disabled>次へ</button></div></div></section>
 <section id="report" class="hidden"><div class="panel"><div class="eyebrow">PERSONAL WORKSTYLE REPORT</div><div class="resulthead"><span class="pill">WORKSTYLE ATLAS PRO</span><h2 id="rtitle"></h2><p class="muted" id="rmeta"></p><p id="intro"></p></div><div class="metricgrid" id="metrics" style="margin-top:14px"></div>
+<nav class="report-nav no-print" aria-label="レポート内ナビゲーション">
+<a href="#executiveSummary">まず読む・総合まとめ</a>
+<a href="#advancedProfile">12領域プロフィール</a>
+<a href="#patternAnalysis">回答パターン</a>
+<a href="#workFitMatrix">仕事の条件</a>
+<a href="#workplaceSupport">職場サポート</a>
+<a href="#detail">回答一覧</a>
+</nav>
+<div class="report-guide"><strong>おすすめの読み方</strong><span>最初に「総合サマリー」で全体像をつかみ、次に12領域の傾向と具体的な回答を確認します。最後に、本人が試したい工夫を一つ選び、実際の仕事で確かめてください。点数だけで人や職種を判断するためのレポートではありません。</span></div>
 <div class="section" id="executiveSummary"><div class="eyebrow">00 · EXECUTIVE SUMMARY</div><h2>総合サマリー</h2><p class="muted small">回答から見える強み・負担・支援の方向性をまとめた概要です。</p><div id="executiveSummaryContent"></div></div>
 <div class="section" id="meetingSheet"><div class="eyebrow">00-B · DISCUSSION SHEET</div><h2>面談・共有用サマリー</h2><p class="muted small">本人が内容を確認し、共有に同意した範囲で面談に使用してください。</p><div id="meetingSheetContent"></div></div>
 <div class="section"><div class="eyebrow">01 · PROFILE MAP</div><h2>12領域の傾向</h2><p class="muted small">各領域をそれぞれ100点満点で表示します。「強み傾向」と「負担傾向」は別々の点数です。点数の意味・計算方法・詳しい読み取りも領域ごとに表示します。能力の高さや診断結果を示す点数ではありません。</p><div id="bars"></div><div class="notice"><b>点数の見方・計算方法</b><p>各領域は「強み傾向」と「負担傾向」をそれぞれ独立した100点満点で表示します。5段階回答の平均を、（平均点−1）÷4×100で換算し、四捨五入しています。0点に近いほどその傾向を選ぶ頻度が低く、100点に近いほど高いことを表します。</p><p><b>目安：</b>0〜19点＝かなり低い／20〜39点＝やや低い／40〜59点＝中間／60〜79点＝やや高い／80〜100点＝かなり高い。強み点が高いことは本人が強みとして自覚する行動が多いこと、負担点が高いことは困りやすい場面を多く自覚していることを示します。負担点が高くても、本人の能力不足を意味するものではありません。</p><p>※強み点と負担点は別々の尺度です。合計して100点にするものではなく、両方が高い場合もあります。</p></div></div>
@@ -167,7 +243,7 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
 <div class="section"><div class="eyebrow">06 · SCENARIO REFLECTION</div><h2>職場場面で選んだサポート</h2><div id="scenarioReport"></div></div>
 <div class="section"><div class="eyebrow">07 · CONVERSATION GUIDE</div><h2>本人・チームで話し合う問い</h2><div class="two"><div class="callout"><b>本人との対話</b><ul><li>どんな業務で手応えを感じますか？</li><li>どんな説明や準備があると進めやすいですか？</li><li>負担が大きい場面では、何があると助かりますか？</li><li>これから挑戦したい役割は何ですか？</li></ul></div><div class="callout" style="background:var(--mint)"><b>チームでの対話</b><ul><li>業務の目的と優先順位は共有されていますか？</li><li>負担が一人に偏っていませんか？</li><li>手順・道具・相談経路を改善できますか？</li><li>本人の希望と業務上の要件を両立できますか？</li></ul></div></div></div>
 <div class="section"><div class="eyebrow">08 · ACTION PLAN</div><h2>2週間の小さな実験</h2><ol><li>本人が試したい工夫を一つ選ぶ。</li><li>対象業務・期間・協力者を決める。</li><li>本人の負担感、業務の質、所要時間、連携のしやすさを振り返る。</li><li>効果があれば継続し、合わなければ別の方法を試す。</li></ol></div>
-<div class="section"><div class="eyebrow">09 · RESPONSE DETAIL</div><h2>回答一覧</h2><div id="detail"></div></div>
+<div class="section" id="detail"><div class="eyebrow">09 · RESPONSE DETAIL</div><h2>回答一覧</h2><div id="detailContent"></div></div>
 <div class="panel"><h3>本人の振り返りメモ</h3><textarea id="memo" rows="5" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px" placeholder="実際の仕事での経験、試したい工夫、共有したい希望など"></textarea><div class="actions no-print"><button onclick="print()">印刷 / PDF保存</button><button class="secondary" onclick="download()">テキスト保存</button><button class="secondary" onclick="saveProgress(true)">回答を保存</button><button class="secondary" onclick="confirmReset()">最初から</button></div></div>
 <div class="notice">このレポートは本人の自己回答を整理したものです。実際の能力・業務実績・資格・経験・本人の希望と照らして対話してください。管理者が利用する場合は、本人の同意なく回答内容を共有・評価に使用しないでください。</div></div></section>
 <div class="foot">WORKSTYLE ATLAS PRO · 自己理解と職場環境改善のための参考ツール</div>
@@ -318,7 +394,7 @@ function buildReport(){
  document.getElementById('rmeta').textContent=[role,document.getElementById('purpose').value,new Date().toLocaleDateString('ja-JP')].filter(Boolean).join(' · ');
  let strengths=flat.filter((x,i)=>x.kind==='strength'&&answers[i]>=4),frictions=flat.filter((x,i)=>x.kind==='friction'&&answers[i]>=4);
  let n=Object.keys(answers).length, sn=Object.keys(scenarioAnswers).length;
- document.getElementById('metrics').innerHTML=`<div class="metric"><b>${n}/${flat.length}</b><span>基本質問の回答</span></div><div class="metric"><b>${sn}/${DATA.scenarios.length}</b><span>仕事場面の回答</span></div><div class="metric"><b>${strengths.length}</b><span>強み側で高く回答</span></div><div class="metric"><b>${frictions.length}</b><span>負担側で高く回答</span></div><div class="metric"><b>${n+sn}/84</b><span>全質問の回答完了</span></div>`;
+ document.getElementById('metrics').innerHTML=`<div class="metric"><b>${n}/${flat.length}</b><span>基本質問の回答</span></div><div class="metric"><b>${sn}/${DATA.scenarios.length}</b><span>仕事場面の回答</span></div><div class="metric"><b>${strengths.length}</b><span>強み側で高く回答</span></div><div class="metric"><b>${frictions.length}</b><span>負担側で高く回答</span></div><div class="metric"><b>${n+sn}/84</b><span>全84問の回答完了</span></div>`;
  document.getElementById('intro').textContent='この結果は、本人の自己回答から見える仕事上の傾向を整理したものです。AIは使用せず、回答の組み合わせをブラウザ内の分析ルールで読み取り、領域ごとの強み・負担・具体的な回答・仕事場面で選んだ対応を組み合わせて提案しています。タイプ名だけで決めつけず、実際の経験と照らして活用してください。';
  let domainStats=DATA.domains.map((d,di)=>{
    let a=flat.map((x,i)=>({x,i})).filter(z=>z.x.di===di);
@@ -431,7 +507,7 @@ function buildReport(){
  let selectedSupport=[...new Set(DATA.scenarios.map((sc,i)=>scenarioAnswers[i]===undefined?'':scenarioSupport(sc[1][scenarioAnswers[i]])).filter(Boolean))].slice(0,3);tips.push(...selectedSupport);
  if(!tips.length)tips=['本人が力を発揮できた業務の条件を記録する','本人が希望する役割と、職場が必要とする業務を話し合う'];
  document.getElementById('environment').innerHTML='<ul>'+tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="muted small">提案は回答から考えられる仮説です。本人の希望・実際の業務・職場の状況に合わせて調整してください。</p>';
- document.getElementById('detail').innerHTML=DATA.domains.map((d,di)=>`<div class="insight"><h3>${esc(d[0])}</h3>`+d[1].map((x,xi)=>{let index=flat.findIndex(z=>z.di===di&&z.xi===xi);return `<div class="detail">${esc(x[0])}<br><b>${answers[index]!==undefined?scale[answers[index]-1][0]:'未回答'}</b></div>`}).join('')+'</div>').join('');
+ document.getElementById('detailContent').innerHTML=DATA.domains.map((d,di)=>`<div class="insight"><h3>${esc(d[0])}</h3>`+d[1].map((x,xi)=>{let index=flat.findIndex(z=>z.di===di&&z.xi===xi);return `<div class="detail">${esc(x[0])}<br><b>${answers[index]!==undefined?scale[answers[index]-1][0]:'未回答'}</b></div>`}).join('')+'</div>').join('');
  renderAdvancedReport(domainStats,topStrength,topFriction,topStrengthItems,topFrictionItems,scenarioLeaders);
  window.scrollTo(0,0);
 }
