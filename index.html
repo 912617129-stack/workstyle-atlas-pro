@@ -202,6 +202,13 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
  #report .resulthead{break-after:avoid}
 }
 
+
+#report #practicalRulesContent textarea{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1px solid #dbe6df;border-radius:11px;background:#f8fbf9;color:#213840;font:inherit;font-size:13px;line-height:1.75;resize:vertical}
+#report #practicalRulesContent button{margin:8px 0 4px}
+#report #consistencyContent .detail{padding:14px 4px}
+#report #consistencyContent .insight h3{margin-top:0}
+#report #consistencyContent .score{margin:12px 0}
+
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="brand">WORKSTYLE ATLAS PRO</div><h1>強みを、仕事の力に。<br>働きやすさを、チームの力に。</h1><p>仕事の進め方、情報の受け取り方、対人関係、環境との相性を多面的に振り返る、詳細セルフ理解プログラム。</p></div></header>
 <main class="wrap">
@@ -217,6 +224,8 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
 <nav class="report-nav no-print" aria-label="レポート内ナビゲーション">
 <a href="#executiveSummary">まず読む・総合まとめ</a>
 <a href="#advancedProfile">12領域プロフィール</a>
+<a href="#consistencyAnalysis">矛盾・ズレ分析</a>
+<a href="#practicalRules">実務ルール・2週間実験</a>
 <a href="#patternAnalysis">回答パターン</a>
 <a href="#workFitMatrix">仕事の条件</a>
 <a href="#workplaceSupport">職場サポート</a>
@@ -227,6 +236,8 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
 <div class="section" id="meetingSheet"><div class="eyebrow">00-B · DISCUSSION SHEET</div><h2>面談・共有用サマリー</h2><p class="muted small">本人が内容を確認し、共有に同意した範囲で面談に使用してください。</p><div id="meetingSheetContent"></div></div>
 <div class="section"><div class="eyebrow">01 · PROFILE MAP</div><h2>12領域の傾向</h2><p class="muted small">各領域をそれぞれ100点満点で表示します。「強み傾向」と「負担傾向」は別々の点数です。点数の意味・計算方法・詳しい読み取りも領域ごとに表示します。能力の高さや診断結果を示す点数ではありません。</p><div id="bars"></div><div class="notice"><b>点数の見方・計算方法</b><p>各領域は「強み傾向」と「負担傾向」をそれぞれ独立した100点満点で表示します。5段階回答の平均を、（平均点−1）÷4×100で換算し、四捨五入しています。0点に近いほどその傾向を選ぶ頻度が低く、100点に近いほど高いことを表します。</p><p><b>目安：</b>0〜19点＝かなり低い／20〜39点＝やや低い／40〜59点＝中間／60〜79点＝やや高い／80〜100点＝かなり高い。強み点が高いことは本人が強みとして自覚する行動が多いこと、負担点が高いことは困りやすい場面を多く自覚していることを示します。負担点が高くても、本人の能力不足を意味するものではありません。</p><p>※強み点と負担点は別々の尺度です。合計して100点にするものではなく、両方が高い場合もあります。</p></div></div>
 <div class="section" id="advancedProfile"><div class="eyebrow">01-B · VISUAL PROFILE</div><h2>12領域レーダープロフィール</h2><p class="muted small">強み傾向と負担傾向を別々の図で表示します。点数は自己回答の傾向です。</p><div class="two"><div class="insight"><h3>強み傾向</h3><div id="radarStrength"></div></div><div class="insight"><h3>負担傾向</h3><div id="radarFriction"></div></div></div></div>
+<div class="section" id="consistencyAnalysis"><div class="eyebrow">02-A · CONSISTENCY & GAP ANALYSIS</div><h2>矛盾とズレの分析</h2><p class="muted small">強みと負担の同時出現、職場場面で選んだ支援と領域スコアの照合、回答傾向の偏りを確認します。矛盾を「誤回答」と決めつけず、働く条件を理解するための確認ポイントとして扱います。</p><div id="consistencyContent"></div></div>
+<div class="section" id="practicalRules"><div class="eyebrow">07-B · READY-TO-USE WORK RULES</div><h2>コピペで使える実務ルール</h2><p class="muted small">今回の回答で優先度が高かった負担領域をもとに、避けたい依頼・伝わりやすい依頼文・再発防止ルール・2週間の小さな実験案を作成します。実施前に本人と内容を確認してください。</p><div id="practicalRulesContent"></div></div>
 <div class="section" id="patternAnalysis"><div class="eyebrow">02-B · PATTERN ANALYSIS</div><h2>回答の組み合わせから見える特徴</h2><div id="patternContent"></div></div>
 <div class="section" id="roleSuggestions"><div class="eyebrow">03-B · ROLE & TASK FIT</div><h2>力を発揮しやすい仕事・役割の候補</h2><div id="roleContent"></div></div>
 <div class="section" id="userManual"><div class="eyebrow">03-C · PERSONAL USER GUIDE</div><h2>自分の取扱説明書</h2><p class="muted small">回答から整理した「力を出しやすい関わり方・つまずきやすい条件・周囲に伝えると役立つこと」です。本人の実感に合わせて書き換えて使ってください。</p><div id="userManualContent"></div></div>
@@ -509,6 +520,7 @@ function buildReport(){
  document.getElementById('environment').innerHTML='<ul>'+tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="muted small">提案は回答から考えられる仮説です。本人の希望・実際の業務・職場の状況に合わせて調整してください。</p>';
  document.getElementById('detailContent').innerHTML=DATA.domains.map((d,di)=>`<div class="insight"><h3>${esc(d[0])}</h3>`+d[1].map((x,xi)=>{let index=flat.findIndex(z=>z.di===di&&z.xi===xi);return `<div class="detail">${esc(x[0])}<br><b>${answers[index]!==undefined?scale[answers[index]-1][0]:'未回答'}</b></div>`}).join('')+'</div>').join('');
  renderAdvancedReport(domainStats,topStrength,topFriction,topStrengthItems,topFrictionItems,scenarioLeaders);
+ renderConsistencyAndRules(domainStats,answers,flat,scenarioAnswers,DATA);
  window.scrollTo(0,0);
 }
 
@@ -735,4 +747,137 @@ function confirmReset(){
  location.reload();
 }
 function download(){let out=['WORKSTYLE ATLAS PRO｜仕事特性プロファイル',document.getElementById('name').value,document.getElementById('role').value,new Date().toLocaleDateString('ja-JP'),'※独自の自己理解用質問票。医療診断・人事評価ではありません。回答の組み合わせから個別提案を生成します。'];DATA.domains.forEach((d,di)=>{out.push('',d[0]);d[1].forEach((x,xi)=>{let idx=flat.findIndex(z=>z.di===di&&z.xi===xi);out.push(x[0]+'：'+(answers[idx]?scale[answers[idx]-1][0]:'未回答'))})});out.push('','職場場面の選択');DATA.scenarios.forEach((s,i)=>out.push(s[0]+'：'+(s[1][scenarioAnswers[i]]||'未回答')));out.push('','総合サマリー',document.getElementById('executiveSummaryContent').innerText,'','面談・共有用サマリー',document.getElementById('meetingSheetContent').innerText,'','自分の取扱説明書',document.getElementById('userManualContent').innerText,'','仕事の進め方・条件マトリクス',document.getElementById('workFitMatrixContent').innerText,'','能力を発揮できる条件分析',document.getElementById('performanceConditionsContent').innerText,'','回答の組み合わせから見える特徴',document.getElementById('patternContent').innerText,'','仕事・役割の候補',document.getElementById('roleContent').innerText,'','強みの活用マップ',document.getElementById('strengthMapContent').innerText,'','負担条件',document.getElementById('burdenContent').innerText,'','職場サポート',document.getElementById('supportContent').innerText,'','行動プラン',document.getElementById('actionPlanContent').innerText,'','個別統合分析',document.getElementById('personalized').innerText,'','強み候補',document.getElementById('strengths').innerText,'','負担と支援策',document.getElementById('frictions').innerText,'','働きやすい環境の提案',document.getElementById('environment').innerText,'','仕事場面の分析',document.getElementById('scenarioReport').innerText,'','振り返りメモ',document.getElementById('memo').value);let blob=new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WORKSTYLE_ATLAS_PRO_レポート.txt';a.click();URL.revokeObjectURL(a.href)}
+
+// Cross-checks are hypotheses for a supportive conversation, not validity tests.
+function renderConsistencyAndRules(domainStats, answers, flat, scenarioAnswers, DATA){
+ const target=document.getElementById('consistencyContent');
+ const rulesTarget=document.getElementById('practicalRulesContent');
+ if(!target||!rulesTarget)return;
+ const escv=v=>esc(String(v??''));
+ const avg100=v=>v===null?null:Math.round((v-1)/4*100);
+ const level=v=>v===null?'未算出':v>=3.6?'高め':v<=2.2?'低め':'中間';
+ const domainIndex=name=>DATA.domains.findIndex(d=>d[0]===name);
+ const dual=[];
+ domainStats.forEach(d=>{
+   if(d.st!==null&&d.fr!==null&&d.st>=3.6&&d.fr>=3.6){
+     dual.push({name:d.name,st:avg100(d.st),fr:avg100(d.fr)});
+   }
+ });
+ const strongRank=domainStats.filter(d=>d.st!==null).slice().sort((a,b)=>b.st-a.st);
+ const burdenRank=domainStats.filter(d=>d.fr!==null).slice().sort((a,b)=>b.fr-a.fr);
+ const cross=strongRank.length&&burdenRank.length&&strongRank[0].name!==burdenRank[0].name
+   ?{s:strongRank[0],f:burdenRank[0]}:null;
+
+ // Scenario choice -> the domain(s) whose support conditions are most relevant.
+ // These are interpretation links, not direct measures of ability.
+ const scenarioLinks=[
+  [[5,'優先順位の見える化'],[6,'自分で着手できる範囲の明確化'],[9,'責任者との優先順位確認'],[5,'変更点の整理']],
+  [[1,'見本・手順書'],[7,'実演による学習'],[3,'目的と判断基準'],[6,'試行後の確認']],
+  [[5,'期限・緊急度の一覧'],[2,'依頼を一つずつ受け取る'],[9,'相談先の明確化'],[6,'順番を決める時間']],
+  [[4,'集中時間の確保'],[2,'中断時メモ'],[9,'問い合わせ窓口の整理'],[10,'短い作業単位']],
+  [[3,'事実と影響の整理'],[9,'改善手順の共同整理'],[4,'再発防止チェック'],[11,'振り返り時間']],
+  [[3,'目的・判断基準の共有'],[8,'意見を順番に聞く'],[3,'選択肢の比較'],[7,'小さく試す']],
+  [[7,'変更点の事前共有'],[1,'旧手順との差分一覧'],[6,'練習時間'],[9,'質問担当者']],
+  [[5,'業務量・期限の見直し'],[5,'優先順位の確認'],[10,'休憩・交代の設定'],[9,'業務分担']],
+  [null,null,null,null],
+  [[0,'資料・説明で学ぶ'],[1,'実演・視覚情報'],[6,'試行錯誤の余地'],[0,'人に説明して整理']],
+  [[2,'メモで外部化'],[2,'指示を一つずつ受け取る'],[0,'復唱による確認'],[1,'手順・期限の一覧']],
+  [[1,'完成見本'],[3,'最低条件の明確化'],[9,'途中確認'],[0,'目的と期待の説明']]
+ ];
+ const scenarioFindings=[];
+ DATA.scenarios.forEach((s,i)=>{
+   const selected=scenarioAnswers[i];
+   if(selected===undefined||!scenarioLinks[i]||!scenarioLinks[i][selected])return;
+   const [di,label]=scenarioLinks[i][selected];
+   const d=domainStats[di];
+   if(!d||d.fr===null)return;
+   let status='補足確認';
+   let interpretation='選んだ支援方法と負担スコアの関係は中間的です。必要性や好みを本人に確認してください。';
+   if(d.fr>=3.6){status='方向性が一致';interpretation='選んだ支援方法と、関連領域で自覚された負担が同じ方向を示しています。実務で試す優先候補です。';}
+   else if(d.fr<=2.2){status='追加確認が必要';interpretation='関連領域の負担スコアは低めですが、この場面では支援方法を選んでいます。困りごと対策というより、好み・効率・安心のための希望かもしれません。';}
+   scenarioFindings.push({q:s[0],choice:s[1][selected],domain:d.name,label,score:avg100(d.fr),status,interpretation});
+ });
+
+ // Response-style scan over all 72 core items. Same raw response to both positive
+ // and friction statements can indicate a response-style pattern; never invalidate.
+ const raw=flat.map((x,i)=>answers[i]).filter(v=>v!==undefined);
+ const freq=[1,2,3,4,5].map(v=>raw.filter(x=>x===v).length);
+ const maxFreq=Math.max(...freq,0), unique=freq.filter(v=>v>0).length;
+ const dominant=raw.length?freq.indexOf(maxFreq)+1:null;
+ const dominantRate=raw.length?maxFreq/raw.length:0;
+ const endpointRate=raw.length?(freq[0]+freq[4])/raw.length:0;
+ const midpointRate=raw.length?freq[2]/raw.length:0;
+ const biasFlags=[];
+ if(raw.length>=60&&unique<=2&&dominantRate>=.78)biasFlags.push('回答の選択肢が2種類以内に集中しています。項目ごとの差をつけずに回答した可能性があるため、いくつかの回答を本人と読み返すと解釈が安定します。');
+ if(raw.length>=60&&endpointRate>=.78)biasFlags.push('「とても当てはまる／全く当てはまらない」への回答が多めです。強い実感を反映している場合もありますが、極端な選択をしやすい回答傾向の可能性も確認します。');
+ if(raw.length>=60&&midpointRate>=.65)biasFlags.push('中間回答が多めです。判断材料が少ない、場面によって異なる、どちらとも言えない項目が多い可能性があります。具体的な仕事場面を聞いて補います。');
+ const biasHtml=`<div class="insight"><h3>回答傾向の確認</h3>
+ <p>有効回答 ${raw.length}/72問 · 使用した選択肢 ${unique}/5種類 · 最も多い選択肢 ${dominant??'—'}（${Math.round(dominantRate*100)}%）</p>
+ <div class="score"><span>端の選択肢</span><div class="bar"><i style="width:${Math.round(endpointRate*100)}%"></i></div><b>${Math.round(endpointRate*100)}%</b></div>
+ <div class="score"><span>中間回答</span><div class="bar"><i style="width:${Math.round(midpointRate*100)}%"></i></div><b>${Math.round(midpointRate*100)}%</b></div>
+ ${biasFlags.length?'<ul>'+biasFlags.map(x=>'<li>'+escv(x)+'</li>').join('')+'</ul>':'<p>今回の回答では、設定した簡易チェック基準に該当する強い偏りは見つかりませんでした。これは回答の正確さや一貫性を保証するものではありません。</p>'}
+ <p class="muted small">このチェックは回答パターンの注意喚起であり、虚偽回答・不誠実さ・心理状態を判定するものではありません。</p></div>`;
+
+ let dualHtml=dual.length?dual.map(d=>`<div class="insight"><b>${escv(d.name)}：強み ${d.st}点／負担 ${d.fr}点</b><p>この領域は「得意ではない」でも「負担がない」でもなく、力を発揮できる一方で条件によって消耗する可能性があります。能力の有無ではなく、業務量・中断・時間制約・対人調整など、負担が増える条件を切り分けてください。</p><p><b>確認したい問い：</b>「うまくできたときと、疲れ切ったときでは、何が違っていましたか？」</p></div>`).join('')
+ :'<div class="insight"><b>同一領域で強み・負担がともに高い領域は、明確には検出されませんでした。</b><p>領域ごとの点数は平均値なので、項目単位の経験差が隠れることがあります。回答一覧も合わせて確認してください。</p></div>';
+ let crossHtml=cross?`<div class="insight"><b>領域をまたぐトレードオフの仮説</b><p>「${escv(cross.s.name)}」の強み傾向（${avg100(cross.s.st)}点）と、「${escv(cross.f.name)}」の負担傾向（${avg100(cross.f.fr)}点）が同時に上位です。</p><p>これは矛盾ではありません。ある仕事の進め方では強みが活き、別の条件では負担が増える可能性があります。どちらの領域が同じ業務場面で起きているかを確認してください。</p><p><b>確認したい問い：</b>「強みを使う場面が続くと、どの作業や条件で負担に変わりますか？」</p></div>`:'';
+ let scenarioHtml=scenarioFindings.length?scenarioFindings.map(x=>`<div class="detail"><b>${escv(x.status)}｜${escv(x.domain)}・${escv(x.label)}</b><p>場面：${escv(x.q)}</p><p>選択：${escv(x.choice)}</p><p>関連する負担傾向：${x.score}点/100</p><p>${escv(x.interpretation)}</p></div>`).join(''):'<p class="muted">照合できる場面回答がありません。</p>';
+ target.innerHTML=`
+ <div class="insight"><h3>この分析の読み方</h3><p>「ズレ」は間違いの指摘ではありません。スコアは日常の自己認識、場面選択は特定状況での希望や選びやすい対処を示します。両者が違うときは、場面の違い・本人の好み・設問の解釈を確認する手がかりになります。</p></div>
+ <h3>① 同じ領域の強みと負担が同時に高い</h3>${dualHtml}
+ ${crossHtml?'<h3>② 領域間のトレードオフ</h3>'+crossHtml:''}
+ <h3>③ 12場面の選択とスコアの照合</h3><div class="insight">${scenarioHtml}</div>
+ <h3>④ 回答傾向の簡易チェック</h3>${biasHtml}`;
+
+ // Concrete workplace rule templates keyed to the leading burden domain.
+ const templates={
+ '言語理解・説明':{ng:'「さっき説明したから、分かるよね？」と、複数の依頼を一度に口頭で渡す。',good:'「目的は〇〇です。お願いしたいことはAとBの2点です。優先はA、期限は15時です。分かりにくい点は今確認してください。」',rule:'依頼は一度に3点以内を目安にし、要点・優先順位・期限を文字でも残す。最後に本人の理解を確認する。',metric:'依頼内容の聞き返し回数、手戻り件数、本人の分かりやすさ（0〜10）',hyp:'依頼を短く分け、要点と期限を明示すると、認識違いと手戻りが減る。'},
+ '視覚理解・空間把握':{ng:'「適当に見てやって」「前と同じ感じで」と、完成形や参照先を示さない。',good:'「完成形はこの見本です。変更するのは赤枠の部分だけです。手順は①〇〇②〇〇③確認、迷ったらこの見本と照合してください。」',rule:'完成見本・参照資料の場所・変更箇所を一か所にまとめ、版を統一する。',metric:'見本の再確認回数、修正箇所数、完成までの時間',hyp:'完成見本と変更箇所を一つにまとめると、探す時間と認識違いが減る。'},
+ '記憶・情報保持':{ng:'「これも覚えておいて」「あとでまとめてやって」と、複数の依頼を記録なしで追加する。',good:'「追加はこの1件です。期限は〇時、既存のAとどちらを先にするか一緒に決めましょう。依頼一覧にも追記します。」',rule:'新しい依頼は共通の一覧に記録し、追加時に既存業務との優先順位を確認する。中断時は再開位置を一行メモする。',metric:'依頼の抜け・漏れ件数、中断後の再開時間、一覧への記録率',hyp:'依頼を外部化し再開位置を残すと、記憶負荷と抜け漏れが減る。'},
+ '論理的思考・問題解決':{ng:'「とにかくいい感じに判断して」「状況を見て臨機応変に」と、判断基準を示さず結論だけ急がせる。',good:'「判断の目的は〇〇です。必須条件はA、優先条件はBです。分からない点は保留して相談してください。判断期限は〇時です。」',rule:'判断依頼には目的・必須条件・選択肢・判断期限・相談先を添える。',metric:'判断待ち時間、差し戻し件数、判断根拠の共有率',hyp:'判断基準と相談条件を明確にすると、迷いと差し戻しが減る。'},
+ '注意・集中・確認':{ng:'集中作業中に何度も声をかけ、「急いで」「確認も忘れずに」と複数の要求を重ねる。',good:'「この作業を〇時までお願いします。緊急連絡以外の確認は〇時にまとめます。提出前にこの3項目をチェックしてください。」',rule:'集中作業の時間帯と緊急時の割り込み基準を決め、確認項目はチェックリスト化する。',metric:'中断回数、確認漏れ件数、作業完了時間、本人の負担感（0〜10）',hyp:'割り込みをまとめ、確認項目を固定すると、作業復帰の負荷と確認漏れが減る。'},
+ '計画・段取り・時間管理':{ng:'「これを先に、いややっぱりあれを先に」と、期限や優先順位を示さず依頼を追加する。',good:'「今日の優先順位はA→B→Cです。Aは15時、Bは終業まで。新しい依頼が入ったら、どれを後ろにするか一緒に決めます。」',rule:'朝または依頼変更時に、優先順位・期限・後回しにする業務をセットで確認する。',metric:'期限超過件数、予定変更後の再計画時間、優先順位の確認回数',hyp:'優先順位と後回し項目を同時に決めると、着手の迷いと期限超過が減る。'},
+ '実行・継続・主体性':{ng:'「自分で考えて進めて」「終わったら声をかけて」と、最初の一歩や完了条件を曖昧にする。',good:'「まず最初の一歩は〇〇です。ここまでできたら一度見せてください。完了条件はA・Bの2点です。」',rule:'大きな依頼は最初の一歩と中間確認点に分け、完了条件を具体的に伝える。',metric:'着手までの時間、中間確認での修正数、完了率',hyp:'最初の一歩と中間確認を決めると、着手の遅れとやり直しが減る。'},
+ '柔軟性・変化への対応':{ng:'直前に手順を変え、「今日からこれで」「前の方法は使わないで」と変更理由や差分を伝えない。',good:'「変更理由は〇〇です。変わるのはAとB、変わらないのはCです。開始は〇日から。困った点は担当の私に確認してください。」',rule:'変更時は理由・変更点・開始日・旧手順との違い・質問先を一枚にまとめる。',metric:'変更後の確認回数、手順の誤り件数、新手順への移行日数',hyp:'変更点と変わらない点を分けて伝えると、切り替え時の混乱が減る。'},
+ '対人理解・共感・関係づくり':{ng:'「空気を読んで」「普通は分かるよね」と、察することを前提に期待を伝える。',good:'「今回お願いしたい対応は〇〇です。相手にはAを伝え、Bについては判断せず担当者へつないでください。」',rule:'対人対応では、期待する行動・伝える内容・判断してよい範囲・エスカレーション先を明示する。',metric:'対応後の確認・相談件数、認識違い、本人の心理的負担（0〜10）',hyp:'期待行動と判断範囲を明示すると、察する負担と対応の迷いが減る。'},
+ '伝達・協働・チームワーク':{ng:'「みんなで適当にやっておいて」と、担当・期限・報告先を決めずに依頼する。',good:'「担当はAさんが〇〇、Bさんが〇〇です。期限は〇時。進捗はこのチャネルに14時までに共有してください。」',rule:'共同作業は担当者・役割・期限・引き継ぎ条件・報告先を開始時に共有する。',metric:'担当の重複・抜け件数、引き継ぎ漏れ、期限内完了率',hyp:'役割と報告先を明確にすると、確認の行き違いと作業の重複が減る。'},
+ '環境・感覚・働きやすさ':{ng:'「気にしないで集中して」と、騒音や人の出入りなどの環境負荷を本人の我慢に任せる。',good:'「この作業は〇時まで静かな場所で行えるようにします。問い合わせは担当窓口に集約し、休憩は〇時に取れるよう調整します。」',rule:'集中が必要な業務の場所・時間・問い合わせ窓口・休憩を事前に決め、試行後に本人と見直す。',metric:'中断回数、疲労感（0〜10）、作業完了時間、環境調整の実施率',hyp:'環境条件を一つ調整すると、疲労感と中断が減り、作業が安定する。'},
+ '自己理解・ストレス対処・成長':{ng:'「無理しないでね」とだけ伝え、相談のタイミングや具体的な助け方を決めない。',good:'「負担が7/10になったら、いったん私に知らせてください。業務の優先順位を一緒に見直します。相談は口頭でもチャットでも大丈夫です。」',rule:'負担のサイン・相談先・相談方法・業務を調整する手順を本人と合意しておく。',metric:'相談までの時間、負担感（0〜10）、抱え込みによる業務停滞回数',hyp:'相談の合図と対応手順を事前に決めると、負担が大きくなる前に調整しやすくなる。'}
+ };
+ const priority=burdenRank[0];
+ const template=priority?templates[priority.name]:null;
+ if(!template){
+   rulesTarget.innerHTML='<div class="insight"><b>今回の回答から優先する負担領域を特定できませんでした。</b><p>本人が最近「少しやりにくかった」と感じた業務を一つ選び、その場面をもとに依頼文と実験を設定してください。</p></div>';
+   return;
+ }
+ const high=priority.fr>=3.6;
+ const twoWeek=`
+ <div class="insight"><h3>2週間の小さな実験</h3>
+ <p><b>対象領域：</b>${escv(priority.name)}（負担傾向 ${avg100(priority.fr)}点/100）</p>
+ <p><b>仮説：</b>${escv(template.hyp)}</p>
+ <p><b>試すこと：</b>${escv(template.rule)}</p>
+ <p><b>期間：</b>10勤務日を目安。対象業務を一つに限定し、本人の同意を得て開始します。</p>
+ <p><b>見る指標：</b>${escv(template.metric)}。開始前の現状値を2〜3回記録し、実施中も同じ方法で記録します。</p>
+ <p><b>継続の目安：</b>本人の負担感が悪化せず、主要指標が改善方向に動き、業務の質が維持できる。</p>
+ <p><b>見直し・撤退基準：</b>負担感が開始前より2点以上悪化した状態が2回続く、重大な確認漏れ・安全上の問題が起きる、または本人が中止を希望した場合は中断し、条件を再設計します。安全・品質に関わる業務では、数値より既存の安全基準を優先します。</p>
+ <p><b>2週間後の判断：</b>「継続」「一部修正して再試行」「中止」のいずれかを本人と決め、結果を短く記録します。</p>
+ </div>`;
+ rulesTarget.innerHTML=`
+ <div class="insight"><div class="eyebrow">優先して確認したい領域</div><h3>${escv(priority.name)} ${high?'— 負担傾向が高め':'— 相対的に上位'}</h3><p>負担傾向 ${avg100(priority.fr)}点/100。これは自己回答の傾向であり、能力不足を示すものではありません。本人が実際に困っている業務場面と一致するかを確認してから使います。</p></div>
+ <div class="two">
+  <div class="insight"><h3><span class="tag">避けたい</span> NGな頼み方</h3><p>${escv(template.ng)}</p></div>
+  <div class="insight"><h3><span class="tag">推奨</span> 刺さる依頼文（コピー用）</h3><p>${escv(template.good)}</p><button class="secondary" onclick="copyWorkRule('goodRequest')">依頼文をコピー</button><textarea id="goodRequest" rows="4" readonly>${template.good.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea></div>
+ </div>
+ <div class="insight"><h3>再発防止ルール</h3><p>${escv(template.rule)}</p><button class="secondary" onclick="copyWorkRule('preventionRule')">ルールをコピー</button><textarea id="preventionRule" rows="3" readonly>${template.rule.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea></div>
+ ${twoWeek}
+ <p class="notice">この提案は回答から作った仮説です。本人の希望と業務上の必要性を確認し、本人に不利益が生じない範囲で試してください。診断・人事評価・配置判断には使用しないでください。</p>`;
+}
+function copyWorkRule(id){
+ const el=document.getElementById(id);
+ if(!el)return;
+ el.focus();el.select();
+ try{document.execCommand('copy');const old=el.previousElementSibling?.textContent;if(el.nextElementSibling?.tagName==='SPAN')el.nextElementSibling.textContent='コピーしました';}
+ catch(e){alert('コピーできませんでした。テキストを選択してコピーしてください。')}
+}
+
 </script></body></html>
