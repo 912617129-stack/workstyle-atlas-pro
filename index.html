@@ -209,17 +209,23 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
 #report #consistencyContent .insight h3{margin-top:0}
 #report #consistencyContent .score{margin:12px 0}
 
+
+.report-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px;position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.report-tab{background:#eef3f1;color:var(--navy);box-shadow:none;border:1px solid #dce6e1;padding:10px 15px}
+.report-tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.report-tabpanel{min-height:120px}.report-tabpanel[hidden]{display:none!important}
+@media(max-width:640px){.report-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.report-tab{padding:10px 8px;font-size:13px}}
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="brand">WORKSTYLE ATLAS PRO</div><h1>仕事上の特性と、力を発揮しやすい条件を整理する</h1><p>仕事の進め方、情報の受け取り方、対人関係、環境との相性を多面的に振り返る、詳細セルフ理解プログラム。回答から得られるのは本人の自己認識に基づく仮説であり、実際の職務能力を確定するものではありません。</p></div></header>
 <main class="wrap">
 <section id="home">
-<div class="panel"><div class="eyebrow">ABOUT THE PROFILE</div><h2>このプログラムで分かること</h2><p>仕事をするうえでの<strong>自分の強み、負担を感じやすいこと、力を発揮しやすい条件、役立つ工夫やサポート</strong>を整理します。12領域72問で日頃の行動傾向を確認し、12の職場場面への回答から、自分に合う進め方や支援、関心のある役割を探ります。回答結果をもとに、働きやすくするために何を工夫するとよいかを具体化することが目的です。</p><div class="notice"><b>測定設計について</b><br>12領域それぞれについて、強みとして感じる行動3問・負担として感じる場面3問を確認します。各領域6問は領域全体の傾向を把握するための構成です。領域内の細かな下位特性を個別の点数として判定するものではありません。職場場面12問は能力点ではなく、本人が役立つと感じる支援・進め方・役割への関心を把握するために使用します。</div><div class="insight"><b>12領域で確認する主な行動</b><p class="small">言語理解・説明：要点の理解、説明、口頭情報の整理。視覚理解・空間把握：図表・配置・見本からの理解。記憶・情報保持：手順や依頼の想起、中断後の再開。論理的思考・問題解決：情報整理、原因の切り分け、選択肢の比較。注意・集中・確認：集中の維持、誤りへの気づき、確認。計画・段取り・時間管理：着手順、優先順位、時間見積もり。実行・継続・主体性：着手、継続、自発的な行動。柔軟性・変化への対応：変更への切り替え、新しい方法の試行。対人理解・共感・関係づくり：傾聴、相手の様子への気づき、関係調整。伝達・協働・チームワーク：引き継ぎ、役割調整、チーム内共有。環境・感覚・働きやすさ：物理環境、刺激、休憩・作業条件。自己理解・ストレス対処・成長：自己把握、負担への気づき、振り返りと工夫。</p><p class="small muted">各領域の質問は、領域内の行動を広く確認するための項目です。単独の質問から複数の能力を断定したり、細かな下位尺度の点数を算出したりはしません。</p></div><div class="notice"><b>重要：医療診断・人事評価ではありません</b><br>独自作成の自己理解用質問票であり、WAIS、ADHD・ASD等の標準化検査・診断尺度ではありません。知能指数、障害の有無、職務能力の優劣を判定しません。回答は自己認識であり、実際の業務能力や適性を証明するものではありません。採用・配置・昇進・処遇の自動決定に使用しないでください。職場で使う際は本人の自由意思と同意、回答内容の秘密保持を徹底してください。</div></div>
-<div class="grid"><div class="tile"><b>01 · 72問</b><h3>12の特性領域</h3><p class="muted small">強みとして感じる行動と、負担になりやすい場面を分けて整理します。</p></div><div class="tile"><b>02 · 12場面</b><h3>仕事の場面を振り返る</h3><p class="muted small">急な変更、指示、協働、ミス対応など12の場面で、助けになる条件を確認します。</p></div><div class="tile"><b>03 · 詳細レポート</b><h3>具体的な工夫へ</h3><p class="muted small">強みの仮説、負担の軽減策、環境づくり、対話と行動計画を提示します。</p></div></div>
+<div class="panel"><div class="eyebrow">ABOUT THE PROFILE</div><h2>このプログラムで分かること</h2><p>仕事をするうえでの<strong>自分の強み、負担を感じやすいこと、力を発揮しやすい条件、役立つ工夫やサポート</strong>を整理します。12領域48問で日頃の行動傾向を確認し、4つの職場場面への回答から、自分に合う進め方や支援、関心のある役割を探ります。回答結果をもとに、働きやすくするために何を工夫するとよいかを具体化することが目的です。</p><div class="notice"><b>測定設計について</b><br>12領域それぞれについて、強みとして感じる行動2問・負担として感じる場面2問を確認します。各領域4問の短い自己振り返りであり、結果は領域全体の参考傾向として扱います。領域内の細かな下位特性を個別の点数として判定するものではありません。職場場面4問は能力点ではなく、本人が役立つと感じる支援・進め方・役割への関心を把握するために使用します。</div><div class="insight"><b>12領域で確認する主な行動</b><p class="small">言語理解・説明：要点の理解、説明、口頭情報の整理。視覚理解・空間把握：図表・配置・見本からの理解。記憶・情報保持：手順や依頼の想起、中断後の再開。論理的思考・問題解決：情報整理、原因の切り分け、選択肢の比較。注意・集中・確認：集中の維持、誤りへの気づき、確認。計画・段取り・時間管理：着手順、優先順位、時間見積もり。実行・継続・主体性：着手、継続、自発的な行動。柔軟性・変化への対応：変更への切り替え、新しい方法の試行。対人理解・共感・関係づくり：傾聴、相手の様子への気づき、関係調整。伝達・協働・チームワーク：引き継ぎ、役割調整、チーム内共有。環境・感覚・働きやすさ：物理環境、刺激、休憩・作業条件。自己理解・ストレス対処・成長：自己把握、負担への気づき、振り返りと工夫。</p><p class="small muted">各領域の質問は、領域内の行動を広く確認するための項目です。単独の質問から複数の能力を断定したり、細かな下位尺度の点数を算出したりはしません。</p></div><div class="notice"><b>重要：医療診断・人事評価ではありません</b><br>独自作成の自己理解用質問票であり、WAIS、ADHD・ASD等の標準化検査・診断尺度ではありません。知能指数、障害の有無、職務能力の優劣を判定しません。回答は自己認識であり、実際の業務能力や適性を証明するものではありません。採用・配置・昇進・処遇の自動決定に使用しないでください。職場で使う際は本人の自由意思と同意、回答内容の秘密保持を徹底してください。</div></div>
+<div class="grid"><div class="tile"><b>01 · 48問</b><h3>12の特性領域</h3><p class="muted small">強みとして感じる行動と、負担になりやすい場面を分けて整理します。</p></div><div class="tile"><b>02 · 4場面</b><h3>仕事の場面を振り返る</h3><p class="muted small">急な変更、指示、協働、ミス対応など4つの場面で、助けになる条件を確認します。</p></div><div class="tile"><b>03 · 詳細レポート</b><h3>具体的な工夫へ</h3><p class="muted small">強みの仮説、負担の軽減策、環境づくり、対話と行動計画を提示します。</p></div></div>
 <div class="panel"><div class="eyebrow">START</div><h2>あなたの仕事特性プロファイル</h2><p class="muted">所要時間の目安は15〜25分です。途中で休憩できます。回答はこのページ内で処理し、外部送信しません。回答は同じ端末・同じブラウザに自動保存され、「保存データから再開」から続けられます。レポートは最後に印刷またはテキスト保存してください。</p>
-<div class="field"><label>表示名（任意）</label><input id="name" placeholder="例：自分、スタッフA"></div><div class="field"><label>職種・役割（任意）</label><input id="role" placeholder="例：看護師、介護職、事務、リーダー"></div><div class="field"><label>今回の目的</label><select id="purpose"><option>自分の得意・不得意を知りたい</option><option>仕事で力を発揮しやすい条件を考えたい</option><option>チームの働きやすさを考える材料にしたい</option><option>業務上の困りごとと対策を整理したい</option></select></div><label class="check"><input type="checkbox" id="consent"><span>このプログラムの目的と限界を理解しました。診断や人事評価の代わりにせず、自己理解と対話のために利用します。</span></label><div class="actions"><button onclick="start()">84問のチェックを始める</button><button class="secondary" onclick="resumeSaved()">保存データから再開</button></div><p class="muted small" id="saveStatus">回答はこの端末・ブラウザに自動保存されます。別の端末やブラウザには引き継がれません。</p></div>
+<div class="field"><label>表示名（任意）</label><input id="name" placeholder="例：自分、スタッフA"></div><div class="field"><label>職種・役割（任意）</label><input id="role" placeholder="例：看護師、介護職、事務、リーダー"></div><div class="field"><label>今回の目的</label><select id="purpose"><option>自分の得意・不得意を知りたい</option><option>仕事で力を発揮しやすい条件を考えたい</option><option>チームの働きやすさを考える材料にしたい</option><option>業務上の困りごとと対策を整理したい</option></select></div><label class="check"><input type="checkbox" id="consent"><span>このプログラムの目的と限界を理解しました。診断や人事評価の代わりにせず、自己理解と対話のために利用します。</span></label><div class="actions"><button onclick="start()">52問のチェックを始める</button><button class="secondary" onclick="resumeSaved()">保存データから再開</button></div><p class="muted small" id="saveStatus">回答はこの端末・ブラウザに自動保存されます。別の端末やブラウザには引き継がれません。</p></div>
 </section>
-<section id="test" class="hidden"><div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:8px"><span class="pill" id="domain"></span><span class="muted small" id="counter"></span></div><div class="remaining-banner"><span>全体の未回答数（12領域＋仕事場面）</span><strong id="totalRemaining">残り84問</strong></div><div class="progress"><i id="progress"></i></div><div class="eyebrow">基本質問は1ページ10問ずつ表示します · すべて回答すると次へ進めます</div><p class="muted small">直近3〜6か月の普段の自分を思い浮かべて回答してください。質問は、同じ仕事上の行動に関係する複数の側面を確認できるよう整理しています。一時的な繁忙や体調不良の日だけで判断せず、複数の場面を振り返ってください。未回答の質問がある状態で次へ進むと、その質問があるページに戻ります。</p><p class="muted small">回答は5段階です。自分に最も近いものを選んでください。</p><div id="batchQuestions"></div><div class="nav no-print"><button class="secondary" onclick="previous()">戻る</button><button id="next" onclick="advance()" disabled>次へ</button></div></div></section>
-<section id="scenarios" class="hidden"><div class="panel"><span class="pill">職場場面の振り返り</span><h2>あなたにとって助けになる対応は？</h2><p class="muted">正解を選ぶ問題ではありません。複数の選択肢が役立つ場合もあります。最も自分に合うものを選んでください。</p><div class="remaining-banner"><span>全体の未回答数（12領域＋仕事場面）</span><strong id="totalRemainingScenario">残り84問</strong></div><div class="progress"><i id="sprogress"></i></div><div class="muted small" id="scount"></div><div class="question" id="stext"></div><div class="choices" id="sopts"></div><div class="nav no-print"><button class="secondary" onclick="sprevious()">戻る</button><button id="snext" onclick="sadvance()" disabled>次へ</button></div></div></section>
+<section id="test" class="hidden"><div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:8px"><span class="pill" id="domain"></span><span class="muted small" id="counter"></span></div><div class="remaining-banner"><span>全体の未回答数（12領域＋4つの仕事場面）</span><strong id="totalRemaining">残り52問</strong></div><div class="progress"><i id="progress"></i></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="eyebrow" id="questionModeLabel">基本質問は1ページ10問ずつ表示します</div><button class="secondary" type="button" id="modeToggle" onclick="toggleQuestionMode()">1問ずつ表示に切り替え</button></div><p class="muted small">直近3〜6か月の普段の自分を思い浮かべて回答してください。質問は、同じ仕事上の行動に関係する複数の側面を確認できるよう整理しています。一時的な繁忙や体調不良の日だけで判断せず、複数の場面を振り返ってください。未回答の質問がある状態で次へ進むと、その質問があるページに戻ります。</p><p class="muted small">回答は5段階です。自分に最も近いものを選んでください。</p><div id="batchQuestions"></div><div class="nav no-print"><button class="secondary" onclick="previous()">戻る</button><button id="next" onclick="advance()" disabled>次へ</button></div></div></section>
+<section id="scenarios" class="hidden"><div class="panel"><span class="pill">職場場面の振り返り</span><h2>あなたにとって助けになる対応は？</h2><p class="muted">正解を選ぶ問題ではありません。複数の選択肢が役立つ場合もあります。最も自分に合うものを選んでください。</p><div class="remaining-banner"><span>全体の未回答数（12領域＋4つの仕事場面）</span><strong id="totalRemainingScenario">残り52問</strong></div><div class="progress"><i id="sprogress"></i></div><div class="muted small" id="scount"></div><div class="question" id="stext"></div><div class="choices" id="sopts"></div><div class="nav no-print"><button class="secondary" onclick="sprevious()">戻る</button><button id="snext" onclick="sadvance()" disabled>次へ</button></div></div></section>
 <section id="report" class="hidden"><div class="panel"><div class="eyebrow">PERSONAL WORKSTYLE REPORT</div><div class="resulthead"><span class="pill">WORKSTYLE ATLAS PRO</span><h2 id="rtitle"></h2><p class="muted" id="rmeta"></p><p id="intro"></p></div><div class="metricgrid" id="metrics" style="margin-top:14px"></div>
 <nav class="report-nav no-print" aria-label="レポート内ナビゲーション">
 <a href="#executiveSummary">まず読む・総合まとめ</a>
@@ -260,17 +266,25 @@ button:focus-visible,.choice:focus-within,input:focus-visible,select:focus-visib
 <div class="foot">WORKSTYLE ATLAS PRO · 自己理解と職場環境改善のための参考ツール</div>
 </main>
 <script>
-const DATA={"domains":[["言語理解・説明",[["文章や会話の内容から、重要な点をつかんで理解できる。","strength"],["自分の考えや情報を、相手に伝わる言葉で説明できる。","strength"],["説明や会話を聞いたあと、重要な点を自分の言葉で要約できる。","strength"],["専門用語や略語が多い説明では、内容を理解するのに時間がかかる。","friction"],["口頭で多くの情報を一度に伝えられると、要点を整理しにくい。","friction"],["考えを言葉にまとめたり、相手に分かる形で伝えたりするのに時間がかかる。","friction"]]],["視覚理解・空間把握",[["図・表・写真などを使うと、情報の全体像をつかみやすい。","strength"],["物の位置関係や配置を把握し、必要なものを見つけられる。","strength"],["見本や完成形を参考にして、作業の手順や仕上がりを理解できる。","strength"],["文章だけの説明では、作業の具体的なイメージが浮かびにくい。","friction"],["情報が複数の場所に分かれていると、必要な内容を見落としやすい。","friction"],["配置や画面の構成が変わると、必要な情報や物を探すのに時間がかかる。","friction"]]],["記憶・情報保持",[["以前に覚えた手順や知識を、必要な場面で思い出して活用できる。","strength"],["短時間に伝えられた複数の情報を、作業中に覚えておける。","strength"],["一度覚えた業務手順を、時間がたっても大きく迷わず再現できる。","strength"],["口頭で伝えられた依頼や約束を、後から思い出せないことがある。","friction"],["作業を中断すると、直前の手順や進捗を思い出して、元の作業に戻るまで時間がかかりやすい。","friction"],["覚えておく情報や確認事項が多いと、一部が抜けやすい。","friction"]]],["論理的思考・問題解決",[["複数の情報から、共通点や違いを整理できる。","strength"],["問題が起きたとき、原因と結果を分けて考えられる。","strength"],["複数の方法について、利点や注意点を比べて判断できる。","strength"],["情報が十分にそろっていないと、判断を決めにくい。","friction"],["考える条件や選択肢が多いと、結論を出すまでに時間がかかる。","friction"],["複数の情報の中から、問題の原因につながる情報を見分けるのに時間がかかる。","friction"]]],["注意・集中・確認",[["決めた時間、一つの作業に集中して取り組める。","strength"],["細かな違いや誤りに気づき、確認することができる。","strength"],["作業の優先順位が変わったとき、注意を必要な作業へ切り替えられる。","strength"],["作業中に周囲の会話や物音、頻繁な声かけがあると、注意を作業に戻すのが難しい。","friction"],["時間に追われると、正確さと速さの両立が難しく、確認が不十分になりやすい。","friction"],["単調な作業や変化の少ない作業では、注意を保ち続けるのが難しい。","friction"]]],["計画・段取り・時間管理",[["作業を始める前に、進め方や順番を考えて取り組める。","strength"],["期限や重要度をもとに、取り組む順番を決められる。","strength"],["必要な時間や準備を見積もり、予定を立てられる。","strength"],["何から始めればよいか決められず、着手が遅れることがある。","friction"],["複数の予定や期限を同時に管理することが負担になる。","friction"],["作業に必要な時間を短く見積もり、予定どおりに終えられないことがある。","friction"]]],["実行・継続・主体性",[["やることや目的が明確であれば、行動に移せる。","strength"],["取りかかった仕事の進み具合を自分で確認し、完了まで進められる。","strength"],["必要性に気づいたとき、自分から次の行動に取りかかれる。","strength"],["必要だと分かっていても、作業を始めるまでに時間がかかる。","friction"],["作業の終わりや完成条件が曖昧だと、どこまで進めればよいか迷い、完了まで進みにくい。","friction"],["意欲があっても、長い期間にわたって取り組みを続けるのが難しい。","friction"]]],["柔軟性・変化への対応",[["予定外の出来事が起きても、状況に合わせて対応方法を変えられる。","strength"],["新しい方法や役割を学び、仕事に取り入れることができる。","strength"],["うまくいかないとき、別の方法を試してみることができる。","strength"],["急な予定変更があると、気持ちや作業を切り替えにくい。","friction"],["慣れた手順と異なる方法を求められると、負担を感じる。","friction"],["見通しが立たない状態や優先事項の変更が続くと、落ち着いて取り組みにくい。","friction"]]],["対人理解・共感・関係づくり",[["相手の話を最後まで聞き、内容を理解しようとできる。","strength"],["相手の表情や声の調子などから、様子の変化に気づくことがある。","strength"],["意見が異なる相手とも、関係を保ちながら話し合える。","strength"],["相手の表情や声の調子、場の雰囲気から、言葉にされていない気持ちを読み取るのが難しいことがある。","friction"],["相手の感情が強い場面で、どう対応すればよいか迷う。","friction"],["初対面の人や雑談など、目的がはっきりしない会話に負担を感じる。","friction"]]],["伝達・協働・チームワーク",[["担当者同士で必要な情報を引き継ぎ、認識や進捗のずれを確認できる。","strength"],["チームの状況に合わせて、自分の作業の進め方を調整できる。","strength"],["役割分担や進捗を共有しながら、チームで仕事を進められる。","strength"],["報告や相談をするタイミングが分からず、遅れることがある。","friction"],["複数人で話し合う場で、発言するタイミングをつかみにくい。","friction"],["役割や責任の範囲が曖昧だと、どう動けばよいか迷いやすい。","friction"]]],["環境・感覚・働きやすさ",[["自分が集中しやすい環境条件（音・光・人の出入りなど）を把握している。","strength"],["作業場所や道具が使いやすく整っていると、仕事に取り組みやすい。","strength"],["自分に合う休憩や作業の区切り方を取り入れられる。","strength"],["強い光、におい、温度などの感覚刺激が続くと、心身の疲れを感じやすい。","friction"],["人の出入りや話し声が多い場所では、落ち着いて作業しにくい。","friction"],["休憩や作業の区切りを取れず、疲れをためてしまうことがある。","friction"]]],["自己理解・ストレス対処・成長",[["自分が得意な仕事と負担を感じる仕事を説明できる。","strength"],["疲れやストレスのサインに気づき、必要な対応を考えられる。","strength"],["経験を振り返って原因や学びを整理し、次に活かす具体的な工夫を考えられる。","strength"],["自分の負担や困りごとに気づくのが遅れることがある。","friction"],["負担が高まっていても、自分に必要な休息や業務調整を後回しにすることがある。","friction"],["注意や失敗を引きずり、次の仕事に気持ちを切り替えにくい。","friction"]]]],"scenarios":[["急な欠員が出て、予定していた仕事の順番を変える必要があります。最初にしやすい行動は？",["全体の状況と優先順位を確認する","自分ができる作業からすぐ始める","責任者に優先順位を確認する","まず予定変更の内容を整理する"]],["初めての業務を任されました。取り組みやすい準備は？",["完成見本や手順書を確認する","経験者の実演を見せてもらう","目的と判断基準を説明してもらう","一度試し、途中で確認してもらう"]],["複数の依頼が同時に来ました。助けになるものは？",["緊急度・期限が分かる一覧","一つずつ依頼を受けること","相談できる人が明確なこと","自分で順番を決める時間"]],["作業中に何度も声をかけられます。役立つ工夫は？",["集中する時間帯を決める","中断時のメモを残す","問い合わせの窓口や時間を決める","短い作業単位に分ける"]],["ミスを指摘されました。次に役立つ対応は？",["事実と影響を確認する","改善手順を一緒に整理する","再発防止のチェック項目を作る","落ち着いてから振り返る時間を取る"]],["チーム内で意見が分かれています。進めやすい方法は？",["目的と判断基準をそろえる","全員の意見を順番に聞く","選択肢の利点と懸念を比較する","小さく試して結果を確認する"]],["新しい手順に変わります。助けになるものは？",["変更点を事前に知らせてもらう","旧手順との違いを一覧にする","実際に練習する時間を設ける","質問できる担当者を決める"]],["仕事が重なり疲れを感じています。役立つ支援は？",["業務量と期限を見直す","優先順位を上司と確認する","休憩や交代のタイミングを決める","一部の業務を分担する"]],["自分の得意を活かす役割を考えます。重視したいのは？",["専門知識を深める仕事","人と関わり支援する仕事","調整や全体管理をする仕事","改善や新しい方法を考える仕事"]],["新しいことを学ぶとき、定着しやすい方法は？",["説明や資料を読んで理解する","実演を見てから試す","自分で試行錯誤する","人に説明しながら整理する"]],["口頭で複数の指示を受けました。確実に進めるために役立つ方法は？",["指示をメモにして確認する","一つずつ指示を受ける","最後に自分の理解を復唱する","手順や期限を一覧で受け取る"]],["仕事の完成基準が分かりません。どうすると進めやすいですか？",["完成見本を見せてもらう","最低限必要な条件を確認する","途中段階で確認してもらう","目的と相手の期待を説明してもらう"]]]};const scale=[["とても当てはまる",5],["やや当てはまる",4],["どちらともいえない",3],["あまり当てはまらない",2],["全く当てはまらない",1]];
+const DATA={"domains":[["言語理解・説明",[["文章や会話の内容から、重要な点をつかんで理解できる。","strength"],["自分の考えや情報を、相手に伝わる言葉で説明できる。","strength"],["専門用語や略語が多い説明では、内容を理解するのに時間がかかる。","friction"],["口頭で多くの情報を一度に伝えられると、要点を整理しにくい。","friction"]]],["視覚理解・空間把握",[["図・表・写真などを使うと、情報の全体像をつかみやすい。","strength"],["物の位置関係や配置を把握し、必要なものを見つけられる。","strength"],["文章だけの説明では、作業の具体的なイメージが浮かびにくい。","friction"],["情報が複数の場所に分かれていると、必要な内容を見落としやすい。","friction"]]],["記憶・情報保持",[["以前に覚えた手順や知識を、必要な場面で思い出して活用できる。","strength"],["短時間に伝えられた複数の情報を、作業中に覚えておける。","strength"],["口頭で伝えられた依頼や約束を、後から思い出せないことがある。","friction"],["作業を中断すると、直前の手順や進捗を思い出して、元の作業に戻るまで時間がかかりやすい。","friction"]]],["論理的思考・問題解決",[["複数の情報から、共通点や違いを整理できる。","strength"],["問題が起きたとき、原因と結果を分けて考えられる。","strength"],["情報が十分にそろっていないと、判断を決めにくい。","friction"],["考える条件や選択肢が多いと、結論を出すまでに時間がかかる。","friction"]]],["注意・集中・確認",[["決めた時間、一つの作業に集中して取り組める。","strength"],["細かな違いや誤りに気づき、確認することができる。","strength"],["作業中に周囲の会話や物音、頻繁な声かけがあると、注意を作業に戻すのが難しい。","friction"],["時間に追われると、正確さと速さの両立が難しく、確認が不十分になりやすい。","friction"]]],["計画・段取り・時間管理",[["作業を始める前に、進め方や順番を考えて取り組める。","strength"],["期限や重要度をもとに、取り組む順番を決められる。","strength"],["何から始めればよいか決められず、着手が遅れることがある。","friction"],["複数の予定や期限を同時に管理することが負担になる。","friction"]]],["実行・継続・主体性",[["やることや目的が明確であれば、行動に移せる。","strength"],["取りかかった仕事の進み具合を自分で確認し、完了まで進められる。","strength"],["必要だと分かっていても、作業を始めるまでに時間がかかる。","friction"],["作業の終わりや完成条件が曖昧だと、どこまで進めればよいか迷い、完了まで進みにくい。","friction"]]],["柔軟性・変化への対応",[["予定外の出来事が起きても、状況に合わせて対応方法を変えられる。","strength"],["新しい方法や役割を学び、仕事に取り入れることができる。","strength"],["急な予定変更があると、気持ちや作業を切り替えにくい。","friction"],["慣れた手順と異なる方法を求められると、負担を感じる。","friction"]]],["対人理解・共感・関係づくり",[["相手の話を最後まで聞き、内容を理解しようとできる。","strength"],["相手の表情や声の調子などから、様子の変化に気づくことがある。","strength"],["相手の表情や声の調子、場の雰囲気から、言葉にされていない気持ちを読み取るのが難しいことがある。","friction"],["相手の感情が強い場面で、どう対応すればよいか迷う。","friction"]]],["伝達・協働・チームワーク",[["担当者同士で必要な情報を引き継ぎ、認識や進捗のずれを確認できる。","strength"],["チームの状況に合わせて、自分の作業の進め方を調整できる。","strength"],["報告や相談をするタイミングが分からず、遅れることがある。","friction"],["複数人で話し合う場で、発言するタイミングをつかみにくい。","friction"]]],["環境・感覚・働きやすさ",[["自分が集中しやすい環境条件（音・光・人の出入りなど）を把握している。","strength"],["作業場所や道具が使いやすく整っていると、仕事に取り組みやすい。","strength"],["強い光、におい、温度などの感覚刺激が続くと、心身の疲れを感じやすい。","friction"],["人の出入りや話し声が多い場所では、落ち着いて作業しにくい。","friction"]]],["自己理解・ストレス対処・成長",[["自分が得意な仕事と負担を感じる仕事を説明できる。","strength"],["疲れやストレスのサインに気づき、必要な対応を考えられる。","strength"],["自分の負担や困りごとに気づくのが遅れることがある。","friction"],["負担が高まっていても、自分に必要な休息や業務調整を後回しにすることがある。","friction"]]]],"scenarios":[["急な欠員が出て、予定していた仕事の順番を変える必要があります。最初にしやすい行動は？",["全体の状況と優先順位を確認する","自分ができる作業からすぐ始める","責任者に優先順位を確認する","まず予定変更の内容を整理する"]],["初めての業務を任されました。取り組みやすい準備は？",["完成見本や手順書を確認する","経験者の実演を見せてもらう","目的と判断基準を説明してもらう","一度試し、途中で確認してもらう"]],["複数の依頼が同時に来ました。助けになるものは？",["緊急度・期限が分かる一覧","一つずつ依頼を受けること","相談できる人が明確なこと","自分で順番を決める時間"]],["作業中に何度も声をかけられます。役立つ工夫は？",["集中する時間帯を決める","中断時のメモを残す","問い合わせの窓口や時間を決める","短い作業単位に分ける"]]]};const scale=[["とても当てはまる",5],["やや当てはまる",4],["どちらともいえない",3],["あまり当てはまらない",2],["全く当てはまらない",1]];
 let flat=[],answers={},si=0,qi=0,scenarioAnswers={};
 DATA.domains.forEach((d,di)=>d[1].forEach((x,xi)=>flat.push({di,xi,domain:d[0],text:x[0],kind:x[1]})));
 function start(){if(!document.getElementById('consent').checked){alert('説明を確認し、同意欄にチェックしてください。');return}document.getElementById('home').classList.add('hidden');document.getElementById('test').classList.remove('hidden');render();window.scrollTo(0,0)}
-const BATCH_SIZE=10;
+let BATCH_SIZE=10;
+function toggleQuestionMode(){
+ const currentStart=Math.floor(qi/BATCH_SIZE)*BATCH_SIZE;
+ BATCH_SIZE=BATCH_SIZE===10?1:10;
+ qi=Math.floor(currentStart/BATCH_SIZE)*BATCH_SIZE;
+ document.getElementById('questionModeLabel').textContent=BATCH_SIZE===1?'1問ずつ表示します':'基本質問は1ページ10問ずつ表示します';
+ document.getElementById('modeToggle').textContent=BATCH_SIZE===1?'10問ずつ表示に戻す':'1問ずつ表示に切り替え';
+ render();window.scrollTo(0,0);
+}
 function updateTotalRemaining(){
  const coreLeft=flat.reduce((n,x,i)=>n+(answers[i]===undefined?1:0),0);
  const sceneLeft=DATA.scenarios.reduce((n,x,i)=>n+(scenarioAnswers[i]===undefined?1:0),0);
  const total=coreLeft+sceneLeft;
  const done=flat.length+DATA.scenarios.length-total;
- const label=`回答済み ${done}/84問 ・ 残り${total}問（領域${coreLeft}問＋場面${sceneLeft}問）`;
+ const label=`回答済み ${done}/52問 ・ 残り${total}問（領域${coreLeft}問＋場面${sceneLeft}問）`;
  ['totalRemaining','totalRemainingScenario'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=label;});
 }
 function render(){
@@ -405,7 +419,7 @@ function buildReport(){
  document.getElementById('rmeta').textContent=[role,document.getElementById('purpose').value,new Date().toLocaleDateString('ja-JP')].filter(Boolean).join(' · ');
  let strengths=flat.filter((x,i)=>x.kind==='strength'&&answers[i]>=4),frictions=flat.filter((x,i)=>x.kind==='friction'&&answers[i]>=4);
  let n=Object.keys(answers).length, sn=Object.keys(scenarioAnswers).length;
- document.getElementById('metrics').innerHTML=`<div class="metric"><b>${n}/${flat.length}</b><span>基本質問の回答</span></div><div class="metric"><b>${sn}/${DATA.scenarios.length}</b><span>仕事場面の回答</span></div><div class="metric"><b>${strengths.length}</b><span>強み側で高く回答</span></div><div class="metric"><b>${frictions.length}</b><span>負担側で高く回答</span></div><div class="metric"><b>${n+sn}/84</b><span>全84問の回答完了</span></div>`;
+ document.getElementById('metrics').innerHTML=`<div class="metric"><b>${n}/${flat.length}</b><span>基本質問の回答</span></div><div class="metric"><b>${sn}/${DATA.scenarios.length}</b><span>仕事場面の回答</span></div><div class="metric"><b>${strengths.length}</b><span>強み側で高く回答</span></div><div class="metric"><b>${frictions.length}</b><span>負担側で高く回答</span></div><div class="metric"><b>${n+sn}/52</b><span>全52問の回答完了</span></div>`;
  document.getElementById('intro').textContent='この結果は、本人の自己回答から見える仕事上の傾向を整理したものです。AIは使用せず、回答の組み合わせをブラウザ内の分析ルールで読み取り、領域ごとの強み・負担・具体的な回答・仕事場面で選んだ対応を組み合わせて提案しています。各領域は強み側3問・負担側3問を別々に集計しており、領域内の細かな要素を独立した尺度として判定するものではありません。点数区分や上位表示のしきい値は現段階の説明用ルールであり、標準化された判定基準ではありません。タイプ名だけで決めつけず、実際の経験と照らして活用してください。';
  let domainStats=DATA.domains.map((d,di)=>{
    let a=flat.map((x,i)=>({x,i})).filter(z=>z.x.di===di);
@@ -474,7 +488,7 @@ function buildReport(){
  ];
  let scenarioPatterns={};
  DATA.scenarios.forEach((s,i)=>{const selected=scenarioAnswers[i];if(selected===undefined)return;const key=scenarioCategoryMap[i]?.[selected];if(key)scenarioPatterns[key]=(scenarioPatterns[key]||0)+1;});
- const rolePreferenceIndex=8;
+ const rolePreferenceIndex=99;
  const rolePreferenceChoice=scenarioAnswers[rolePreferenceIndex]===undefined?null:DATA.scenarios[rolePreferenceIndex][1][scenarioAnswers[rolePreferenceIndex]];
  const rolePreferenceText=rolePreferenceChoice?`<div class="insight"><b>役割への関心（第9場面）</b><p>${esc(rolePreferenceChoice)}</p><p class="muted small">これは本人が重視したい役割の方向性です。能力評価や適職判定ではありません。</p></div>`:'';
  const scenarioRanked=Object.entries(scenarioPatterns).sort((a,b)=>b[1]-a[1]);
@@ -563,6 +577,7 @@ function buildReport(){
  document.getElementById('detailContent').innerHTML=DATA.domains.map((d,di)=>`<div class="insight"><h3>${esc(d[0])}</h3>`+d[1].map((x,xi)=>{let index=flat.findIndex(z=>z.di===di&&z.xi===xi);return `<div class="detail">${esc(x[0])}<br><b>${answers[index]!==undefined?scale[answers[index]-1][0]:'未回答'}</b></div>`}).join('')+'</div>').join('');
  renderAdvancedReport(domainStats,topStrength,topFriction,topStrengthItems,topFrictionItems,scenarioLeaders);
  renderConsistencyAndRules(domainStats,answers,flat,scenarioAnswers,DATA);
+ organizeReportTabs();
  window.scrollTo(0,0);
 }
 
@@ -760,12 +775,37 @@ function renderAdvancedReport(domainStats,topStrength,topFriction,topStrengthIte
  addCond('協働・相談・フィードバック',collaboration.concat(['できた点と次に変える点を、具体的で短い言葉で共有する。']));
  document.getElementById('performanceConditionsContent').innerHTML=conditions.join('')+'<p class="notice">まずは一つか二つの条件を短期間試し、本人の負担感と仕事の進めやすさを確認してください。すべての提案を一度に導入する必要はありません。</p>';
 }
+
+function organizeReportTabs(){
+ const report=document.getElementById('report');
+ const panel=report?.querySelector(':scope > .panel');
+ if(!panel||panel.querySelector('.report-tabs'))return;
+ const sections=[...panel.querySelectorAll(':scope > .section')];
+ if(!sections.length)return;
+ const nav=document.createElement('div');nav.className='report-tabs';nav.setAttribute('role','tablist');
+ const groups=[
+  {id:'summary',label:'サマリー',indices:[0,2,3]},
+  {id:'detail',label:'詳細分析',indices:[4,6,16,17,19]},
+  {id:'practice',label:'実践・共有ツール',indices:[1,5,8,13,14,20,21]},
+  {id:'answers',label:'回答ログ',indices:[22]}
+ ];
+ const host=document.createElement('div');host.className='report-tab-host';
+ groups.forEach((g,idx)=>{
+  const btn=document.createElement('button');btn.type='button';btn.className='report-tab';btn.textContent=g.label;btn.id='tab-'+g.id;btn.setAttribute('role','tab');btn.setAttribute('aria-controls','panel-'+g.id);btn.setAttribute('aria-selected',idx===0?'true':'false');
+  btn.addEventListener('click',()=>groups.forEach(x=>{const p=document.getElementById('panel-'+x.id),b=document.getElementById('tab-'+x.id);if(p)p.hidden=x.id!==g.id;if(b)b.setAttribute('aria-selected',x.id===g.id?'true':'false');}));nav.appendChild(btn);
+  const pane=document.createElement('div');pane.className='report-tabpanel';pane.id='panel-'+g.id;pane.setAttribute('role','tabpanel');pane.setAttribute('aria-labelledby',btn.id);pane.hidden=idx!==0;
+  g.indices.forEach(i=>{if(sections[i])pane.appendChild(sections[i]);});host.appendChild(pane);
+ });
+ sections.forEach((sec,i)=>{if(!groups.some(g=>g.indices.includes(i))){sec.hidden=true;sec.setAttribute('data-legacy-hidden','true');}});
+ panel.appendChild(nav);panel.appendChild(host);
+}
+
 function saveProgress(showMessage){
- const data={questionnaireVersion:9,questionCount:flat.length,answers,scenarioAnswers,qi,si,name:document.getElementById('name')?.value||'',role:document.getElementById('role')?.value||'',purpose:document.getElementById('purpose')?.value||'',memo:document.getElementById('memo')?.value||'',savedAt:new Date().toISOString()};
- try{localStorage.setItem('workstyleAtlasProProgressV9',JSON.stringify(data));if(showMessage)alert('この端末のブラウザに回答を保存しました。');}catch(e){if(showMessage)alert('保存できませんでした。ブラウザの保存設定をご確認ください。');}
+ const data={questionnaireVersion:10,questionCount:flat.length,answers,scenarioAnswers,qi,si,name:document.getElementById('name')?.value||'',role:document.getElementById('role')?.value||'',purpose:document.getElementById('purpose')?.value||'',memo:document.getElementById('memo')?.value||'',savedAt:new Date().toISOString()};
+ try{localStorage.setItem('workstyleAtlasProProgressV10',JSON.stringify(data));if(showMessage)alert('この端末のブラウザに回答を保存しました。');}catch(e){if(showMessage)alert('保存できませんでした。ブラウザの保存設定をご確認ください。');}
 }
 function resumeSaved(){
- try{const raw=localStorage.getItem('workstyleAtlasProProgressV9');if(!raw){alert('保存された回答はありません。');return;}const d=JSON.parse(raw);if(d.questionnaireVersion!==9||d.questionCount!==flat.length){alert('保存データの質問構成が現在の版と異なります。新しい質問に対応するため、最初から回答してください。');return;}answers=d.answers||{};scenarioAnswers=d.scenarioAnswers||{};
+ try{const raw=localStorage.getItem('workstyleAtlasProProgressV10');if(!raw){alert('保存された回答はありません。');return;}const d=JSON.parse(raw);if(d.questionnaireVersion!==10||d.questionCount!==flat.length){alert('保存データの質問構成が現在の版と異なります。新しい質問に対応するため、最初から回答してください。');return;}answers=d.answers||{};scenarioAnswers=d.scenarioAnswers||{};
  answers=Object.fromEntries(Object.entries(answers).filter(([k,v])=>Number.isInteger(+k)&&+k>=0&&+k<flat.length&&Number.isInteger(v)&&v>=1&&v<=5));
  scenarioAnswers=Object.fromEntries(Object.entries(scenarioAnswers).filter(([k,v])=>Number.isInteger(+k)&&+k>=0&&+k<DATA.scenarios.length&&Number.isInteger(v)&&v>=0&&v<DATA.scenarios[+k][1].length));
  qi=Math.max(0,Math.min(flat.length-1,Number(d.qi)||0));si=Math.max(0,Math.min(DATA.scenarios.length-1,Number(d.si)||0));
@@ -783,7 +823,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='memo')saveProg
 
 function confirmReset(){
  if(!confirm('回答内容とこのブラウザに保存された途中データを初期化して、最初から始めますか？'))return;
- try{localStorage.removeItem('workstyleAtlasProProgressV9');}catch(e){}
+ try{localStorage.removeItem('workstyleAtlasProProgressV10');}catch(e){}
  answers={};scenarioAnswers={};qi=0;si=0;
  location.reload();
 }
@@ -844,7 +884,7 @@ function renderConsistencyAndRules(domainStats, answers, flat, scenarioAnswers, 
  const freq=[1,2,3,4,5].map(v=>raw.filter(x=>x===v).length);
  const unique=freq.filter(v=>v>0).length;
  const distributionHtml=`<div class="insight"><h3>回答分布（参考情報）</h3>
- <p>有効回答 ${raw.length}/72問 · 使用した選択肢 ${unique}/5種類</p>
+ <p>有効回答 ${raw.length}/48問 · 使用した選択肢 ${unique}/5種類</p>
  ${freq.map((count,i)=>`<div class="score"><span>${i+1}：${scale[i][0]}</span><div class="bar"><i style="width:${raw.length?Math.round(count/raw.length*100):0}%"></i></div><b>${count}問</b></div>`).join('')}
  <p class="muted small">回答の分布を示すだけの情報です。特定の選択肢が多いことを理由に、不注意・不誠実・無効回答と判断することはできません。この質問票には回答の妥当性を判定する検証済み尺度はありません。</p></div>`;
  let dualHtml=dual.length?dual.map(d=>`<div class="insight"><b>${escv(d.name)}：強み ${d.st}点／負担 ${d.fr}点</b><p>この領域は「得意ではない」でも「負担がない」でもなく、力を発揮できる一方で条件によって消耗する可能性があります。能力の有無ではなく、業務量・中断・時間制約・対人調整など、負担が増える条件を切り分けてください。</p><p><b>確認したい問い：</b>「うまくできたときと、疲れ切ったときでは、何が違っていましたか？」</p></div>`).join('')
@@ -855,7 +895,7 @@ function renderConsistencyAndRules(domainStats, answers, flat, scenarioAnswers, 
  <div class="insight"><h3>この分析の読み方</h3><p>「ズレ」は間違いの指摘ではありません。スコアは日常の自己認識、場面選択は特定状況での希望や選びやすい対処を示します。両者が違うときは、場面の違い・本人の好み・設問の解釈を確認する手がかりになります。</p></div>
  <h3>① 同じ領域の強みと負担が同時に高い</h3>${dualHtml}
  ${crossHtml?'<h3>② 領域間のトレードオフ</h3>'+crossHtml:''}
- <h3>③ 12場面の選択とスコアの照合</h3><p class="muted small">場面選択は能力の証拠ではなく、本人が選びやすい方法・望む支援の手がかりです。第9問は役割への関心を尋ねるため、領域スコアとの直接照合は行いません。</p><div class="insight">${scenarioHtml}</div>
+ <h3>③ 4場面の選択とスコアの照合</h3><p class="muted small">場面選択は能力の証拠ではなく、本人が選びやすい方法・望む支援の手がかりです。第9問は役割への関心を尋ねるため、領域スコアとの直接照合は行いません。</p><div class="insight">${scenarioHtml}</div>
  <h3>④ 回答分布の参考情報</h3>${distributionHtml}`;
 
  // Concrete workplace rule templates keyed to the leading burden domain.
